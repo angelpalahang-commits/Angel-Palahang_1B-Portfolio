@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angel | An Enchanted Portfolio</title>
+
+  <!-- Typography: Cormorant Garamond (display serif) + Jost (body sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="Angel — back to the top">
+      <span>A</span>
+      <small>Portfolio</small>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HOME / HERO ============ -->
+    <section class="hero" id="home">
+
+      <!-- ---------------------------------------------------------------
+           THE SCENE. Decorative only, hidden from screen readers.
+           Depth order (back to front):
+             1. trees-far  - hazy distant forest
+             2. sunbeams   - golden light through the canopy
+             3. trees-mid  - trunks and branches
+             4. canopy     - dark leaves hanging from the top edge
+             5. pond + flora + creatures
+             6. ferns      - near-camera silhouettes in front of everything
+           --------------------------------------------------------------- -->
+      <div class="scene" aria-hidden="true">
+
+        <img class="layer layer-far" src="images/trees-far.svg" alt="">
+        <div class="sunbeams"></div>
+        <img class="layer layer-mid" src="images/trees-mid.svg" alt="">
+        <img class="canopy" src="images/canopy-top.svg" alt="">
+
+        <!-- hanging leaf sprigs, top corners -->
+        <img class="sprig sprig-left" src="images/leaf.svg" alt="">
+        <img class="sprig sprig-right" src="images/leaf.svg" alt="">
+
+        <!-- fairy gliding through the middle distance -->
+        <div class="fairy fairy-a"><img src="images/fairy.svg" alt=""></div>
+        <div class="fairy fairy-b"><img src="images/fairy.svg" alt=""></div>
+
+        <!-- butterflies -->
+        <div class="butterfly butterfly-a"><img src="images/butterfly.svg" alt=""></div>
+        <div class="butterfly butterfly-b"><img src="images/butterfly.svg" alt=""></div>
+        <div class="butterfly butterfly-c"><img src="images/butterfly.svg" alt=""></div>
+
+        <!-- pond: banks, water, lily pads, flowers, the little house -->
+        <div class="pond">
+          <span class="ripple"></span>
+          <span class="ripple"></span>
+          <span class="ripple"></span>
+
+          <img class="deer" src="images/deer.svg" alt="">
+
+          <img class="pad pad-1" src="images/lilypad.svg" alt="">
+          <img class="pad pad-2" src="images/lilypad.svg" alt="">
+          <img class="pad pad-3" src="images/lilypad.svg" alt="">
+          <img class="pad pad-4" src="images/lilypad.svg" alt="">
+
+          <img class="lily lily-1" src="images/lily.svg" alt="">
+          <img class="lily lily-2" src="images/lily.svg" alt="">
+          <img class="lily lily-3" src="images/lily.svg" alt="">
+
+          <img class="house" src="images/fairy-house.svg" alt="">
+
+          <img class="mushroom mushroom-1" src="images/mushroom.svg" alt="">
+          <img class="mushroom mushroom-2" src="images/mushroom.svg" alt="">
+          <img class="mushroom mushroom-3" src="images/mushroom.svg" alt="">
+        </div>
+
+        <!-- Particles are grouped, and each span gets its own position and
+             timing from CSS (nth-child) — no messy inline styles. -->
+        <div class="particles">
+          <div class="fireflies">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="glitters">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="pollens">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="bubbles">
+            <img src="images/bubble.svg" alt=""><img src="images/bubble.svg" alt="">
+            <img src="images/bubble.svg" alt=""><img src="images/bubble.svg" alt="">
+            <img src="images/bubble.svg" alt="">
+          </div>
+        </div>
+
+        <!-- FOREGROUND: closest to the camera, dark silhouettes -->
+        <img class="fern fern-left" src="images/fern.svg" alt="">
+        <img class="fern fern-right" src="images/fern.svg" alt="">
+        <img class="grass grass-left" src="images/fern.svg" alt="">
+        <img class="grass grass-right" src="images/fern.svg" alt="">
+      </div>
+
+      <!-- ------------------- HERO CONTENT ------------------- -->
+      <div class="hero-content">
+
+        <!-- The portrait is a glowing garden archway -->
+        <figure class="arch">
+          <div class="arch-frame">
+            <div class="arch-inner">
+              <!-- TO USE YOUR OWN PHOTO: save it in images/ (e.g. images/angel.jpg)
+                   and change the src below to "images/angel.jpg" -->
+              <img class="arch-photo" src="fairy injel.jpg" alt="Portrait of Angel">
+            </div>
+            <span class="arch-glass" aria-hidden="true"></span>
+          </div>
+
+          <img class="arch-flower arch-flower-a" src="images/lily.svg" alt="" aria-hidden="true">
+          <img class="arch-flower arch-flower-b" src="images/lily.svg" alt="" aria-hidden="true">
+          <span class="arch-halo" aria-hidden="true"></span>
+        </figure>
+
+        <!-- Introduction -->
+        <div class="intro">
+          <p class="greeting">WELL, HOW LOVELY TO HAVE YOU HERE.</p>
+
+          <h1>This is Angel.</h1>
+
+          <p class="welcome">Consider this your little invitation to wander through the things that make me, well, me.</p>
+
+          <p class="description">Somewhere between creative designs, colorful ideas, and a newfound love for technology, you&rsquo;ll find a little piece of me.</p>
+
+          <a class="cta" href="#about">
+            Step into the garden
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <p class="scroll-note">Scroll to wander deeper</p>
+        </div>
+      </div>
+    </section>
+    
+    
+    <!-- ==========================================
+         ABOUT ME — PART 2
+    =========================================== -->
+
+    <section class="about-section" id="about">
+
+      <div class="scene about-scene" aria-hidden="true">
+
+        <img class="layer layer-far" src="images/trees-far.svg" alt="">
+        <div class="sunbeams"></div>
+        <img class="layer layer-mid" src="images/trees-mid.svg" alt="">
+        <img class="canopy" src="images/canopy-top.svg" alt="">
+
+        <!-- hanging leaf sprigs, top corners -->
+        <img class="sprig sprig-left" src="images/leaf.svg" alt="">
+        <img class="sprig sprig-right" src="images/leaf.svg" alt="">
+
+        <!-- fairy gliding through the middle distance -->
+        <div class="fairy fairy-a"><img src="images/fairy.svg" alt=""></div>
+        <div class="fairy fairy-b"><img src="images/fairy.svg" alt=""></div>
+
+        <!-- butterflies -->
+        <div class="butterfly butterfly-a"><img src="images/butterfly.svg" alt=""></div>
+        <div class="butterfly butterfly-b"><img src="images/butterfly.svg" alt=""></div>
+        <div class="butterfly butterfly-c"><img src="images/butterfly.svg" alt=""></div>
+
+        <!-- pond: banks, water, lily pads, flowers, the little house -->
+        <div class="pond">
+          <span class="ripple"></span>
+          <span class="ripple"></span>
+          <span class="ripple"></span>
+
+          <img class="deer" src="images/deer.svg" alt="">
+
+          <img class="pad pad-1" src="images/lilypad.svg" alt="">
+          <img class="pad pad-2" src="images/lilypad.svg" alt="">
+          <img class="pad pad-3" src="images/lilypad.svg" alt="">
+          <img class="pad pad-4" src="images/lilypad.svg" alt="">
+
+          <img class="lily lily-1" src="images/lily.svg" alt="">
+          <img class="lily lily-2" src="images/lily.svg" alt="">
+          <img class="lily lily-3" src="images/lily.svg" alt="">
+
+          <img class="house" src="images/fairy-house.svg" alt="">
+
+          <img class="mushroom mushroom-1" src="images/mushroom.svg" alt="">
+          <img class="mushroom mushroom-2" src="images/mushroom.svg" alt="">
+          <img class="mushroom mushroom-3" src="images/mushroom.svg" alt="">
+        </div>
+
+        <!-- Particles are grouped, and each span gets its own position and
+             timing from CSS (nth-child) — no messy inline styles. -->
+        <div class="particles">
+          <div class="fireflies">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="glitters">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="pollens">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="bubbles">
+            <img src="images/bubble.svg" alt=""><img src="images/bubble.svg" alt="">
+            <img src="images/bubble.svg" alt=""><img src="images/bubble.svg" alt="">
+            <img src="images/bubble.svg" alt="">
+          </div>
+        </div>
+
+        <!-- FOREGROUND: closest to the camera, dark silhouettes -->
+        <img class="fern fern-left" src="images/fern.svg" alt="">
+        <img class="fern fern-right" src="images/fern.svg" alt="">
+        <img class="grass grass-left" src="images/fern.svg" alt="">
+        <img class="grass grass-right" src="images/fern.svg" alt="">
+      </div>
+
+      <div class="about-sunlight"></div>
+      <div class="about-sparkles" aria-hidden="true">
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✧</span>
+      </div>
+
+      <div class="about-heading">
+        <p class="about-eyebrow">A LITTLE MORE ABOUT ME</p>
+        <h2>Beyond the Garden</h2>
+        <p>Every little detail tells a story. Here's a little more of mine.</p>
+      </div>
+
+      <!-- MY PERSONAL BACKGROUND -->
+      <div class="about-story">
+
+        <div class="about-portrait-area">
+
+          <!-- Click the portrait to make it float -->
+          <input type="checkbox" id="portrait-float" class="portrait-toggle">
+
+          <label for="portrait-float" class="about-portrait-frame">
+            <div class="portrait-inner">
+              <img
+                src="nge.jpg"
+                alt="A portrait of Angel"
+                class="about-photo">
+            </div>
+            <span class="portrait-glow"></span>
+            <span class="portrait-flower flower-one">✿</span>
+            <span class="portrait-flower flower-two">✿</span>
+            <span class="portrait-butterfly">🦋</span>
+          </label>
+
+          <p class="portrait-hint">✧ Tap my picture to make it float ✧</p>
+
+        </div>
+
+        <div class="about-story-content">
+
+          <p class="about-small-title">THE GIRL BEHIND THE CREATIONS</p>
+
+          <h3>Angel <em>Serino Palahang</em></h3>
+
+          <p class="about-location">
+            <span>⌖</span>Banisilon, Aloran, Misamis Occidental
+          </p>
+           <p class="about-age">
+            <span>⌖</span>18 years old
+          </p>
+
+          <div class="about-traits">
+            <span>Cheerful</span>
+            <span>Friendly</span>
+            <span>Hardworking</span>
+            <span>Creative</span>
+            <span>Nocturnal</span>
+            <span>Optimistic</span>
+            <span>Goal-oriented</span>
+            <span>Willing to learn</span>
+          </div>
+
+          <div class="about-description">
+            <h4>A little glimpse of me...</h4>
+
+            <p>
+              I am Angel, a creative and enthusiastic individual
+              who finds joy in expressing ideas, exploring new
+              things, and learning through experiences.
+              I believe that every person has a story worth
+              sharing, and this is just a little glimpse of mine.
+            </p>
+          </div>
+
+          <div class="about-night-note">
+            <span class="moon-icon">☾</span>
+            <div>
+              <strong>A Night Owl at Heart</strong>
+              <p>
+                I find comfort and inspiration in the quiet
+                hours of the night, when my creativity feels
+                most alive.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MY EDUCATIONAL JOURNEY -->
+      <div class="education-section">
+
+        <div class="subsection-heading">
+          <p class="about-eyebrow">THE CHAPTERS THAT SHAPED ME</p>
+          <h3>My Educational Journey</h3>
+          <p class="enchanted-subtitle">From the first pages to the ones still unfolding, every chapter has left a little magic in the story of who I am becoming.</p>
+        </div>
+
+        <div class="education-grid">
+
+          <!-- JUNIOR HIGH SCHOOL -->
+          <article class="education-card">
+            <div class="education-photo-frame">
+              <img src="highschool.jpg"
+                   alt="Angel's junior high school photo">
+              <span class="education-flower">✿</span>
+              <span class="education-butterfly">🦋</span>
+            </div>
+            <p class="education-number">01 · THE BEGINNING</p>
+            <h4>Junior High School</h4>
+            <p class="school-name">Aloran Trade High School</p>
+            <span class="education-decoration">✧ ❀ ✧</span>
+          </article>
+
+          <!-- SENIOR HIGH SCHOOL -->
+          <article class="education-card">
+            <div class="education-photo-frame">
+              <img src="seniorhigh.jpg"
+                   alt="Angel's senior high school photo">
+              <span class="education-flower">✿</span>
+              <span class="education-butterfly">🦋</span>
+            </div>
+            <p class="education-number">02 · GROWING AND LEARNING</p>
+            <h4>Senior High School</h4>
+            <p class="school-name">Aloran Trade High School</p>
+            <p class="school-detail">Humanities and Social Sciences (HUMSS)</p>
+            <span class="education-decoration">✧ ❀ ✧</span>
+          </article>
+
+          <!-- COLLEGE -->
+          <article class="education-card">
+            <div class="education-photo-frame">
+              <img src="college.jpg"
+                   alt="Angel's college photo">
+              <span class="education-flower">✿</span>
+              <span class="education-butterfly">🦋</span>
+            </div>
+            <p class="education-number">03 · A NEW CHAPTER</p>
+            <h4>College</h4>
+            <p class="school-name">University of Northwestern Mindanao</p>
+            <p class="school-detail">Bachelor of Science in Information Technology (BSIT)</p>
+            <span class="education-decoration">✧ ❀ ✧</span>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- MY INTERESTS -->
+      <div class="interests-section">
+
+        <div class="subsection-heading">
+          <p class="about-eyebrow">LITTLE THINGS THAT INSPIRE ME</p>
+          <h3>Things I Love</h3>
+          <p class="enchanted-subtitle">Little wonders, lovely discoveries, and creative sparks that make my world bloom.</p>
+        </div>
+
+        <div class="interests-grid">
+
+          <div class="interest-card" tabindex="0" role="group">
+            <span class="interest-icon">✿</span>
+            <h4>Graphic Designing</h4>
+            <p>Creating beautiful visuals and bringing ideas to life.</p>
+          </div>
+
+          <div class="interest-card" tabindex="0" role="group">
+            <span class="interest-icon">♡</span>
+            <h4>Digital Creativity</h4>
+            <p>Exploring creative ideas through digital media.</p>
+          </div>
+
+          
+          <div class="interest-card" tabindex="0" role="group">
+            <span class="interest-icon">✧</span>
+            <h4>Public Speaking</h4>
+            <p>Sharing ideas, communicating, and connecting with people.</p>
+          </div>
+
+           
+          <div class="interest-card" tabindex="0" role="group">
+            <span class="interest-icon">⌁</span>
+            <h4>Technology</h4>
+            <p>Exploring new tools, innovations, and possibilities.</p>
+          </div>
+
+
+          <div class="interest-card" tabindex="0" role="group">
+            <span class="interest-icon">▷</span>
+            <h4>Video Editing</h4>
+            <p>Turning moments and ideas into visual stories.</p>
+          </div>
+
+          <div class="interest-card" tabindex="0" role="group">
+            <span class="interest-icon">✎</span>
+            <h4>Writing</h4>
+            <p>Expressing thoughts and stories through words.</p>
+          </div>
+
+
+          <div class="interest-card" tabindex="0" role="group">
+            <span class="interest-icon">⌘</span>
+            <h4>Learning Programming</h4>
+            <p>Discovering how technology and code work together.</p>
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    
+<!-- ==========================================
+     PART 3: SKILLS
+========================================== -->
+
+<section class="skills-section" id="skills">
+
+    <div class="skills-atmosphere" aria-hidden="true">
+
+        <span class="skills-firefly" style="top: 15%; left: 12%;"></span>
+        <span class="skills-firefly" style="top: 35%; left: 85%;"></span>
+        <span class="skills-firefly" style="top: 70%; left: 20%;"></span>
+        <span class="skills-firefly" style="top: 82%; left: 75%;"></span>
+
+        <span class="skills-sparkle" style="top: 12%; left: 72%;"></span>
+        <span class="skills-sparkle" style="top: 45%; left: 8%;"></span>
+        <span class="skills-sparkle" style="top: 88%; left: 48%;"></span>
+
+        <span class="skills-butterfly" style="top: 22%; left: 88%;">🦋</span>
+        <span class="skills-butterfly" style="top: 75%; left: 5%;">🦋</span>
+
+        <span class="skills-mushroom" style="top: 55%; left: 92%;">🍄</span>
+        <span class="skills-mushroom" style="top: 90%; left: 15%;">🌸</span>
+
+    </div>
+
+    <div class="skills-heading">
+        <h2>Little Things I Can Do</h2>
+        <p>
+            A collection of skills I've learned, practiced,
+            and continue to grow.
+        </p>
+    </div>
+
+    <div class="skills-groups">
+
+        <!-- CREATIVE & DIGITAL SKILLS -->
+        <div class="skill-panel">
+            <h3>Creative &amp; Digital Skills</h3>
+
+            <div class="skill-list">
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Graphic Design</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 95%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Video Editing</span>
+                        <span>89%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 85%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Digital Content Creation</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 85%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Creativity &amp; Visual Design</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 90%;"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- COMMUNICATION & PERSONAL SKILLS -->
+        <div class="skill-panel">
+            <h3>Communication &amp; Personal Skills</h3>
+
+            <div class="skill-list">
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Public Speaking</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 90%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Presentation &amp; Reporting</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 95%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Teamwork &amp; Collaboration</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 85%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Adaptability</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 90%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Organization &amp; Time Management</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 80%;"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TECHNICAL SKILLS -->
+        <div class="skill-panel skill-panel-technical">
+            <h3>Technical Skills</h3>
+
+            <div class="skill-list">
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Microsoft PowerPoint</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 80%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Microsoft Word</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 75%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Microsoft Excel</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="skill-track">
+                        <span style="--level: 65%;"></span>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>HTML &amp; CSS</span>
+                        <span class="skill-beginner">Beginner</span>
+                    </div>
+                    <p class="beginner-note">
+                        Learning the foundations of web development.
+                    </p>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Python Programming</span>
+                        <span class="skill-beginner">Beginner</span>
+                    </div>
+                    <p class="beginner-note">
+                        Exploring programming one step at a time.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <p class="skills-footnote">
+        Every little skill is another flower in my growing garden.
+    </p>
+
+</section>
+
+<!-- END OF PART 3: SKILLS -->
+
+
+<!-- =========================================================
+     PART 4 — MY PROJECTS
+     ========================================================= -->
+
+<section class="projects-section" id="projects">
+
+    <!-- Enchanted forest decorations -->
+    <div class="projects-atmosphere" aria-hidden="true">
+
+        <img src="images/trees-far.svg" class="projects-trees-far" alt="">
+        <img src="images/trees-mid.svg" class="projects-trees-mid" alt="">
+
+        <img src="images/fairy.svg" class="projects-fairy projects-fairy-one" alt="">
+        <img src="images/fairy.svg" class="projects-fairy projects-fairy-two" alt="">
+
+        <img src="images/butterfly.svg" class="projects-butterfly projects-butterfly-one" alt="">
+        <img src="images/butterfly.svg" class="projects-butterfly projects-butterfly-two" alt="">
+
+        <img src="images/bubble.svg" class="projects-bubble projects-bubble-one" alt="">
+        <img src="images/bubble.svg" class="projects-bubble projects-bubble-two" alt="">
+        <img src="images/bubble.svg" class="projects-bubble projects-bubble-three" alt="">
+
+        <img src="images/fern.svg" class="projects-fern projects-fern-left" alt="">
+        <img src="images/fern.svg" class="projects-fern projects-fern-right" alt="">
+
+        <img src="images/mushroom.svg" class="projects-mushroom" alt="">
+        <img src="images/deer.svg" class="projects-deer" alt="">
+        <img src="images/leaf.svg" class="projects-leaf projects-leaf-one" alt="">
+        <img src="images/leaf.svg" class="projects-leaf projects-leaf-two" alt="">
+
+    </div>
+
+    <!-- Section heading -->
+    <div class="projects-heading">
+        <span class="projects-eyebrow">A LITTLE COLLECTION OF MY WORK</span>
+
+        <h2>My Creative <em>Garden</em></h2>
+
+        <p>
+            Every project holds a little piece of what I've learned,
+            imagined, and created along the way.
+        </p>
+
+        <div class="projects-heading-decoration">
+            <span></span> ✧ <span></span>
+        </div>
+    </div>
+
+
+    <!-- Project cards -->
+    <div class="projects-grid">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card project-python">
+
+            <div class="project-art project-art-python">
+                <span class="project-number">01</span>
+                <span class="project-art-symbol">&lt;/&gt;</span>
+                <span class="project-art-caption">A LITTLE WORLD OF CODE</span>
+                <span class="project-art-sparkle">✧</span>
+            </div>
+
+            <div class="project-card-content">
+
+                <span class="project-category">PYTHON PROGRAMMING</span>
+
+                <h3>The Python Word Analyzer</h3>
+
+                <p>
+                    A programming activity that explores how Python
+                    can work with lists of words. It analyzes word
+                    lengths, checks starting letters, counts vowels
+                    and specific characters, and changes words
+                    between uppercase and lowercase using loops
+                    and conditional statements.
+                </p>
+
+                <div class="project-tags">
+                    <span>Python</span>
+                    <span>Lists</span>
+                    <span>Loops</span>
+                    <span>String Methods</span>
+                </div>
+
+                <a
+                    href="https://drive.google.com/drive/folders/1b9aENAYOXyidZQCr1sbDkCEiFdXBeJwS?usp=drive_link"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Explore Project <span>↗</span>
+                </a>
+
+            </div>
+        </article>
+
+
+        <!-- PROJECT 2 -->
+        <article class="project-card project-introduction">
+
+            <div class="project-art project-art-introduction">
+                <span class="project-number">02</span>
+                <span class="project-art-symbol">✦</span>
+                <span class="project-art-caption">A STORY THROUGH VIDEO</span>
+                <span class="project-art-sparkle">❀</span>
+            </div>
+
+            <div class="project-card-content">
+
+                <span class="project-category">VIDEO EDITING</span>
+
+                <h3>A Creative Self-Introduction</h3>
+
+                <p>
+                    A creative self-introduction video designed to
+                    present a person's personality and identity in
+                    an engaging way. I worked on the video editing,
+                    arranging the clips, and bringing the different
+                    elements together to create a more expressive
+                    presentation.
+                </p>
+
+                <div class="project-tags">
+                    <span>Video Editing</span>
+                    <span>Creativity</span>
+                    <span>Storytelling</span>
+                    <span>Multimedia</span>
+                </div>
+
+                <a
+                    href="https://drive.google.com/drive/folders/1tlccC2z29xaI0oH09sRQziIkJ6efYYNl"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Explore Project <span>↗</span>
+                </a>
+
+            </div>
+        </article>
+
+
+        <!-- PROJECT 3 -->
+        <article class="project-card project-multimedia">
+
+            <div class="project-art project-art-multimedia">
+                <span class="project-number">03</span>
+                <span class="project-art-symbol">◈</span>
+                <span class="project-art-caption">THE POWER OF MULTIMEDIA</span>
+                <span class="project-art-sparkle">✧</span>
+            </div>
+
+            <div class="project-card-content">
+
+                <span class="project-category">MULTIMEDIA &amp; ICT</span>
+
+                <h3>Benefits of Multimedia and ICT</h3>
+
+                <p>
+                    A collaborative video project with my partner
+                    that discusses the benefits of multimedia and
+                    Information and Communications Technology.
+                    I contributed to the video editing, helping
+                    organize the content and present our topic
+                    in an interesting and understandable way.
+                </p>
+
+                <div class="project-tags">
+                    <span>ICT</span>
+                    <span>Multimedia</span>
+                    <span>Collaboration</span>
+                    <span>Video Editing</span>
+                </div>
+
+                <a
+                    href="https://youtu.be/SVdxSxB7Fw4?si=ChT8p0erQu-Gvi7Q"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Watch Project <span>↗</span>
+                </a>
+
+            </div>
+        </article>
+
+
+        <!-- PROJECT 4 -->
+        <article class="project-card project-portfolio">
+
+            <div class="project-art project-art-portfolio">
+                <span class="project-number">04</span>
+                <span class="project-art-symbol">A</span>
+                <span class="project-art-caption">MY OWN LITTLE CORNER</span>
+                <span class="project-art-sparkle">❋</span>
+            </div>
+
+            <div class="project-card-content">
+
+                <span class="project-category">WEB DESIGN &amp; DEVELOPMENT</span>
+
+                <h3>An Enchanted Portfolio</h3>
+
+                <p>
+                    My personal portfolio website, created using
+                    HTML and CSS. It brings together my background,
+                    interests, skills, and creative work in an
+                    enchanted garden-inspired design. This project
+                    is also part of my journey in learning web
+                    development and expressing creativity through code.
+                </p>
+
+                <div class="project-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>Web Design</span>
+                    <span>Creativity</span>
+                </div>
+
+                <a
+                    href="#home"
+                    class="project-link"
+                >
+                    Explore My Portfolio <span>↗</span>
+                </a>
+
+            </div>
+        </article>
+
+    </div>
+
+
+    <div class="projects-ending">
+        <span>✧</span>
+        <p>Little creations, meaningful beginnings, and many more to come.</p>
+        <span>✧</span>
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     PART 5 — CONTACT
+     ========================================================= -->
+
+<section class="contact-section" id="contact">
+
+<div class="contact-message">
+
+    <!-- Angel's portrait -->
+    <div class="contact-photo-frame">
+        <img src="nene.jpg" alt="Angel's portrait" class="contact-photo">
+    </div>
+
+    <span class="contact-message-flower">❀</span>
+
+    <!-- Enchanted forest decorations -->
+    <div class="contact-atmosphere" aria-hidden="true">
+
+        <img src="images/trees-far.svg" class="contact-trees-far" alt="">
+        <img src="images/trees-mid.svg" class="contact-trees-mid" alt="">
+
+        <img src="images/fairy.svg" class="contact-fairy contact-fairy-one" alt="">
+        <img src="images/butterfly.svg" class="contact-butterfly contact-butterfly-one" alt="">
+        <img src="images/butterfly.svg" class="contact-butterfly contact-butterfly-two" alt="">
+
+        <img src="images/bubble.svg" class="contact-bubble contact-bubble-one" alt="">
+        <img src="images/bubble.svg" class="contact-bubble contact-bubble-two" alt="">
+        <img src="images/bubble.svg" class="contact-bubble contact-bubble-three" alt="">
+
+        <img src="images/fern.svg" class="contact-fern contact-fern-left" alt="">
+        <img src="images/fern.svg" class="contact-fern contact-fern-right" alt="">
+
+        <img src="images/lily.svg" class="contact-lily" alt="">
+        <img src="images/lilypad.svg" class="contact-lilypad" alt="">
+        <img src="images/leaf.svg" class="contact-leaf" alt="">
+        <img src="images/mushroom.svg" class="contact-mushroom" alt="">
+
+    </div>
+
+
+    <!-- Contact heading -->
+    <div class="contact-heading">
+
+        <span class="contact-eyebrow">A LITTLE HELLO IS ALWAYS WELCOME</span>
+
+        <h2>Let's Keep in <em>Touch</em></h2>
+
+        <p>
+            Every connection begins somewhere.
+            I'd love to hear from you, share ideas,
+            or simply say hello.
+        </p>
+
+        <div class="contact-heading-decoration">
+            <span></span> ✧ <span></span>
+        </div>
+
+    </div>
+
+
+    <!-- Contact content -->
+    <div class="contact-content">
+
+        <div class="contact-message">
+
+            <span class="contact-message-flower">❀</span>
+
+            <p class="contact-message-small">A NOTE FROM MY LITTLE GARDEN</p>
+
+            <h3>There's always room for a new connection.</h3>
+
+            <p>
+                Whether it's about a creative idea, a school project,
+                collaboration, or just a friendly conversation,
+                feel free to reach out. I'll be happy to connect!
+            </p>
+
+            <div class="contact-signature">
+                With warmth and a little sparkle,
+                <strong>Angel ♡</strong>
+            </div>
+
+        </div>
+
+
+        <!-- Contact links -->
+        <div class="contact-links">
+
+            <a
+                href="https://www.facebook.com/share/1FKyUbVVrb/"
+                class="contact-card contact-facebook"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span class="contact-icon">f</span>
+                <span class="contact-card-text">
+                    <small>FIND ME ON</small>
+                    <strong>Facebook</strong>
+                    <span>Let's connect and keep in touch.</span>
+                </span>
+                <span class="contact-arrow">↗</span>
+            </a>
+
+
+            <a
+                href="https://www.instagram.com/angelserino_?evlk=MWYwZDd3OGlqdGJ0cQ=="
+                class="contact-card contact-instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span class="contact-icon">◎</span>
+                <span class="contact-card-text">
+                    <small>FOLLOW MY LITTLE WORLD</small>
+                    <strong>Instagram</strong>
+                    <span>@angelserino_</span>
+                </span>
+                <span class="contact-arrow">↗</span>
+            </a>
+
+
+            <a
+                href="mailto:angel.palahang08@gmail.com"
+                class="contact-card contact-email"
+            >
+                <span class="contact-icon">✉</span>
+                <span class="contact-card-text">
+                    <small>DROP ME A MESSAGE</small>
+                    <strong>Email</strong>
+                    <span>angel.palahang08@gmail.com</span>
+                </span>
+                <span class="contact-arrow">↗</span>
+            </a>
+
+
+            <a
+                href="tel:+6396395365557"
+                class="contact-card contact-phone"
+            >
+                <span class="contact-icon">☎</span>
+                <span class="contact-card-text">
+                    <small>LET'S HAVE A CHAT</small>
+                    <strong>Phone</strong>
+                    <span>09639635557</span>
+                </span>
+                <span class="contact-arrow">↗</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Closing message -->
+    <div class="contact-footer-message">
+        <span>✧</span>
+        <p>Thank you for visiting my little corner of the internet.</p>
+        <span>✧</span>
+    </div>
+
+</section>
+
+
+
+    <!-- ==========================================
+         PART 6 — CONTACT FORM & FINAL ENCHANTED ENDING
+    =========================================== -->
+
+    <section class="final-contact-section" id="contact-form">
+
+      <div class="final-contact-overlay"></div>
+
+      <div class="final-contact-content">
+
+        <div class="final-contact-heading">
+          <p class="final-contact-eyebrow">A LITTLE NOTE BEFORE YOU GO</p>
+          <h2>Let's Create a Little Magic</h2>
+          <p>
+            Have a thought to share, a question to ask,
+            or simply wish to say hello?
+            Leave a little message. I'd love to hear from you.
+          </p>
+          <span class="final-contact-flower">✿</span>
+        </div>
+
+        <form class="enchanted-contact-form"
+              action="mailto:YOUR-GMAIL@gmail.com"
+              method="post"
+              enctype="text/plain">
+
+          <div class="final-form-row">
+
+            <div class="final-form-group">
+              <label for="final-name">Your Name</label>
+              <input
+                type="text"
+                id="final-name"
+                name="Name"
+                placeholder="Enter your name"
+                required>
+            </div>
+
+            <div class="final-form-group">
+              <label for="final-email">Your Email</label>
+              <input
+                type="email"
+                id="final-email"
+                name="Email"
+                placeholder="Enter your email"
+                required>
+            </div>
+
+          </div>
+
+          <div class="final-form-group">
+            <label for="final-subject">Subject</label>
+            <input
+              type="text"
+              id="final-subject"
+              name="Subject"
+              placeholder="What would you like to talk about?"
+              required>
+          </div>
+
+          <div class="final-form-group">
+            <label for="final-message">Your Message</label>
+            <textarea
+              id="final-message"
+              name="Message"
+              rows="6"
+              placeholder="Write your little message here..."
+              required></textarea>
+          </div>
+
+          <button type="submit" class="enchanted-send-button">
+            Send a Little Message
+            <span>✧</span>
+          </button>
+
+          <p class="final-form-note">
+            ✦ Every little message is a welcome surprise. ✦
+          </p>
+
+        </form>
+
+      </div>
+
+      <!-- FINAL STORYBOOK ENDING -->
+
+      <footer class="enchanted-ending">
+
+        <div class="ending-decoration">
+          <span>✧</span>
+          <span>❀</span>
+          <span>✧</span>
+        </div>
+
+        <p class="ending-small-title">AND SO, THE STORY CONTINUES...</p>
+
+        <h2>Until Our Paths Cross Again</h2>
+
+        <p class="ending-quote">
+          "Every little dream begins somewhere,
+          and this is only the beginning of mine."
+        </p>
+
+        <div class="ending-divider">
+          <span></span>
+          <span>✿</span>
+          <span></span>
+        </div>
+
+        <p class="ending-signature">With love, Angel ♡</p>
+
+        <p class="ending-thank-you">
+          Thank you for taking a little walk through my world.
+        </p>
+
+        <div class="ending-stars">
+          ✧ &nbsp; ✦ &nbsp; ❀ &nbsp; ✦ &nbsp; ✧
+        </div>
+
+        <p class="ending-copyright">
+          © 2026 Angel Serino Palaha
+          <span>Made with love and a little magic.</span>
+        </p>
+
+      </footer>
+
+    </section>
+
+
+  </main>
+
+
+</body>
+</html>

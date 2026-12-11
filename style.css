@@ -1,0 +1,4375 @@
+
+/* =====================================================================
+   ANGEL — AN ENCHANTED PORTFOLIO
+   HOME / HERO SECTION
+   ---------------------------------------------------------------------
+   HOW THIS FILE IS ORGANISED
+     1. Colour + type variables
+     2. Base / reset
+     3. Header + navigation            (Flexbox)
+     4. Hero shell
+     5. Forest layers (far, light, mid, canopy)
+     6. Pond and garden props
+     7. Creatures and floating particles
+     8. Foreground ferns (closest layer)
+     9. Hero content                   (Grid)
+    10. Portrait archway
+    11. Introduction text + call to action
+    12. Keyframe animations
+    13. Reduced motion
+    14. Responsive: tablet, mobile
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES
+   Every colour and font in one place, so the whole design can be
+   re-tuned from here.
+   --------------------------------------------------------------------- */
+:root {
+  /* greens */
+  --forest:      #0a1f13;
+  --forest-deep: #061410;
+  --forest-mid:  #12301d;
+  --moss:        #2b6136;
+  --moss-light:  #4d8a53;
+  --sage:        #9db28a;
+  /* pinks */
+  --blush:       #f6cdd6;
+  --dusty:       #d58fa2;
+  --rose:        #b85f83;
+  --pink-pale:   #fbd4de;
+  /* light */
+  --cream:       #fbf3e2;
+  --gold:        #dcb870;
+  --gold-light:  #f2dda6;
+  /* type */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body:    "Jost", "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE / RESET
+   box-sizing:border-box means padding and border are counted INSIDE an
+   element's width — the Box Model rule that keeps every layout predictable.
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--cream);
+  background-color: var(--forest-deep);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+ul {
+  list-style: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. HEADER + NAVIGATION   (FLEXBOX)
+   One row: logo on the left, navigation on the right.
+   --------------------------------------------------------------------- */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.5rem clamp(1.25rem, 5vw, 4.5rem);
+  background: linear-gradient(180deg, rgba(6, 20, 16, 0.72), transparent);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo span {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 3.4rem;
+  border: 1px solid var(--gold);
+  border-radius: 50% 50% 0.45rem 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--cream);
+  background: rgba(10, 31, 19, 0.25);
+  transition: box-shadow 0.5s ease, color 0.5s ease;
+}
+
+.logo small {
+  font-size: 0.66rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.85;
+}
+
+.logo:hover span {
+  color: var(--pink-pale);
+  box-shadow: 0 0 20px rgba(220, 184, 112, 0.75),
+              inset 0 0 14px rgba(220, 184, 112, 0.28);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.6vw, 2.4rem);
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.35rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  /* the gold underline is a background that grows from 0 to 100% width */
+  background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.45s ease, color 0.35s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--pink-pale);
+  background-size: 100% 1px;
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--gold-light);
+  background-size: 100% 1px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. HERO SHELL
+   The whole scene lives inside .hero. `isolation:isolate` keeps the
+   layered z-index values local to this section.
+   --------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding: clamp(7rem, 13vh, 10rem) clamp(1.25rem, 5vw, 4.5rem)
+           clamp(9rem, 20vh, 15rem);
+  background: radial-gradient(ellipse 60% 42% at 50% 0%,
+              rgba(255, 236, 160, 0.42), transparent 72%),
+              linear-gradient(180deg, #2f5e35 0%, #1b4226 46%, #0a1f13 100%);
+}
+
+/* .scene fills the whole hero and holds every decorative layer */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. FOREST LAYERS
+   --------------------------------------------------------------------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* distant forest: softened and slightly enlarged so it reads as "far away" */
+.layer-far {
+  opacity: 0.75;
+  filter: blur(2px) saturate(0.85);
+  transform: scale(1.06);
+}
+
+/* mid trunks: a soft sway, so the trees feel alive */
+.layer-mid {
+  opacity: 0.9;
+  transform-origin: 50% 100%;
+  animation: swayTrees 14s ease-in-out infinite alternate;
+}
+
+/* light filtering through the canopy */
+.sunbeams {
+  position: absolute;
+  inset: -12% -6% 22% -6%;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  transform-origin: 50% -8%;
+  background: conic-gradient(from 150deg at 52% -10%,
+              transparent 0deg,
+              rgba(255, 240, 175, 0.22) 3deg,
+              transparent 7deg,
+              transparent 11deg,
+              rgba(255, 240, 175, 0.15) 14deg,
+              transparent 18deg,
+              rgba(255, 236, 158, 0.2) 21deg,
+              transparent 25deg,
+              transparent 360deg);
+  animation: beams 11s ease-in-out infinite alternate;
+}
+
+/* dark leaves hanging from the very top edge */
+.canopy {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0.96;
+}
+
+/* hanging sprigs in the top corners */
+.sprig {
+  position: absolute;
+  top: -3rem;
+  width: clamp(130px, 17vw, 240px);
+  opacity: 0.9;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 12px 18px rgba(3, 14, 9, 0.5));
+  animation: swaySprig 9s ease-in-out infinite alternate;
+}
+
+.sprig-left {
+  left: -2%;
+  transform: scaleY(-1) rotate(6deg);
+}
+
+.sprig-right {
+  right: -2%;
+  transform: scale(-1, -1) rotate(6deg);
+  animation-name: swaySprigFlip;
+}
+/* ---------------------------------------------------------------------
+   6. POND AND GARDEN PROPS
+   The pond is the bottom band of the scene: a curved water surface with
+   ripples, lily pads, flowers, a deer on the far bank and a little house.
+   --------------------------------------------------------------------- */
+.pond {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44%;
+}
+
+/* the water surface — a wide shallow ellipse so it reads as a pond
+   seen in perspective, not a flat stripe */
+.pond::before {
+  content: "";
+  position: absolute;
+  inset: 16% -14% -34% -14%;
+  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+  background:
+    radial-gradient(ellipse 60% 34% at 50% 0%,
+      rgba(255, 242, 196, 0.62),
+      rgba(158, 202, 152, 0.4) 20%,
+      rgba(56, 116, 90, 0.72) 46%,
+      rgba(12, 44, 38, 0.94) 74%,
+      #051713 100%);
+  box-shadow:
+    inset 0 14px 46px rgba(255, 232, 170, 0.26),
+    inset 0 -30px 70px rgba(0, 0, 0, 0.6);
+}
+
+/* slow horizontal shimmer across the water */
+.pond::after {
+  content: "";
+  position: absolute;
+  inset: 22% -6% -6% -6%;
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+  background: repeating-linear-gradient(101deg,
+    transparent 0 26px,
+    rgba(255, 255, 255, 0.14) 28px,
+    transparent 34px);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: shimmer 18s linear infinite;
+}
+
+/* expanding ripples */
+.ripple {
+  position: absolute;
+  width: 170px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: ripple 9s ease-out infinite;
+}
+
+.ripple:nth-child(1) {
+  left: 26%;
+  top: 46%;
+}
+
+.ripple:nth-child(2) {
+  left: 58%;
+  top: 62%;
+  animation-delay: -3.5s;
+}
+
+.ripple:nth-child(3) {
+  left: 78%;
+  top: 34%;
+  width: 120px;
+  height: 32px;
+  animation-delay: -6s;
+}
+
+/* lily pads floating on the water */
+.pad {
+  position: absolute;
+  z-index: 2;
+  transform-origin: 50% 60%;
+  filter: drop-shadow(0 10px 14px rgba(2, 14, 9, 0.5));
+  animation: floatPad 9s ease-in-out infinite alternate;
+}
+
+.pad-1 {
+  left: 2%;
+  bottom: 16%;
+  width: clamp(78px, 9vw, 150px);
+}
+
+.pad-2 {
+  left: 20%;
+  bottom: 2%;
+  width: clamp(58px, 6.6vw, 108px);
+  animation-delay: -2s;
+}
+
+.pad-3 {
+  right: 24%;
+  bottom: 10%;
+  width: clamp(66px, 7.6vw, 124px);
+  animation-delay: -4s;
+}
+
+.pad-4 {
+  right: 2%;
+  bottom: 26%;
+  width: clamp(84px, 9.6vw, 160px);
+  animation-delay: -6s;
+}
+
+/* pink water lilies resting on the pads */
+.lily {
+  position: absolute;
+  z-index: 3;
+  filter: drop-shadow(0 8px 12px rgba(2, 14, 9, 0.45));
+  animation: bob 7s ease-in-out infinite;
+}
+
+.lily-1 {
+  left: 6%;
+  bottom: 24%;
+  width: clamp(46px, 5.4vw, 84px);
+}
+
+.lily-2 {
+  right: 28%;
+  bottom: 18%;
+  width: clamp(38px, 4.4vw, 68px);
+  animation-delay: -2.5s;
+}
+
+.lily-3 {
+  right: 8%;
+  bottom: 34%;
+  width: clamp(34px, 3.8vw, 58px);
+  animation-delay: -4.5s;
+}
+
+/* the little house sitting on the bank, right of centre */
+.house {
+  position: absolute;
+  z-index: 4;
+  right: 11%;
+  bottom: 24%;
+  width: clamp(84px, 10vw, 158px);
+  filter: drop-shadow(0 16px 24px rgba(2, 14, 9, 0.6));
+}
+
+/* deer on the far bank, slightly hazed by distance */
+.deer {
+  position: absolute;
+  z-index: 1;
+  left: 33%;
+  bottom: 30%;
+  width: clamp(56px, 7vw, 106px);
+  opacity: 0.82;
+  filter: blur(0.4px) drop-shadow(0 10px 16px rgba(2, 14, 9, 0.5));
+  animation: bob 10s ease-in-out infinite;
+}
+
+/* glowing mushrooms along the water edge */
+.mushroom {
+  position: absolute;
+  z-index: 5;
+  bottom: 1%;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 8px 14px rgba(2, 14, 9, 0.55));
+  animation: swaySprig 8s ease-in-out infinite alternate;
+}
+
+.mushroom-1 {
+  left: 2%;
+  width: clamp(66px, 8vw, 132px);
+}
+
+.mushroom-2 {
+  left: 11%;
+  bottom: 9%;
+  width: clamp(34px, 4vw, 62px);
+  animation-delay: -3s;
+}
+
+.mushroom-3 {
+  right: 3%;
+  bottom: 6%;
+  width: clamp(48px, 5.6vw, 92px);
+  animation-delay: -5s;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. CREATURES AND FLOATING PARTICLES
+   --------------------------------------------------------------------- */
+/* fairies drift slowly across the middle distance */
+.fairy {
+  position: absolute;
+  z-index: 5;
+  width: clamp(72px, 8vw, 116px);
+  animation: glide 28s ease-in-out infinite;
+}
+
+.fairy img {
+  filter: drop-shadow(0 0 18px rgba(255, 240, 175, 0.75));
+  animation: bob 6s ease-in-out infinite;
+}
+
+.fairy-a {
+  left: 7%;
+  top: 28%;
+}
+
+.fairy-b {
+  right: 11%;
+  top: 15%;
+  width: clamp(54px, 6vw, 84px);
+  animation-delay: -9s;
+}
+
+/* butterflies flutter in looping paths */
+.butterfly {
+  position: absolute;
+  z-index: 6;
+  width: clamp(52px, 6vw, 92px);
+  animation: glide 23s ease-in-out infinite;
+}
+
+.butterfly img {
+  filter: drop-shadow(0 0 12px rgba(255, 200, 230, 0.65));
+  animation: flap 0.7s ease-in-out infinite alternate;
+}
+
+.butterfly-a {
+  left: 63%;
+  top: 24%;
+}
+
+.butterfly-b {
+  left: 12%;
+  top: 54%;
+  width: clamp(40px, 4.6vw, 66px);
+  animation-delay: -7s;
+}
+
+.butterfly-c {
+  right: 5%;
+  top: 44%;
+  width: clamp(44px, 5vw, 74px);
+  animation-delay: -14s;
+}
+
+/* particle groups */
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+}
+
+.fireflies,
+.glitters,
+.pollens,
+.bubbles {
+  position: absolute;
+  inset: 0;
+}
+
+.fireflies span,
+.glitters span,
+.pollens span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+
+/* fireflies: a glowing dot that drifts and pulses */
+.fireflies span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbd6, #ffd96a 58%, transparent 72%);
+  box-shadow: 0 0 10px 4px rgba(255, 217, 106, 0.55);
+  animation:
+    glide var(--t, 24s) ease-in-out var(--d, 0s) infinite,
+    flicker var(--g, 3.6s) ease-in-out var(--d, 0s) infinite;
+}
+
+/* glitter: four-point sparkles that appear and vanish */
+.glitters span {
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  background: #ffe9a8;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%,
+                     50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle var(--g, 3.8s) ease-in-out var(--d, 0s) infinite;
+}
+
+/* pollen: soft motes rising on the air */
+.pollens span {
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 50%;
+  background: rgba(255, 242, 178, 0.75);
+  filter: blur(0.6px);
+  animation: driftUp var(--t, 30s) linear var(--d, 0s) infinite;
+}
+
+/* each particle gets its own start point, travel distance and timing */
+.fireflies span:nth-child(1) { --x: 17%; --y: 66%; --dx: 94px;  --dy: -58px;  --t: 22s; --d: -2s; }
+.fireflies span:nth-child(2) { --x: 31%; --y: 45%; --dx: -76px; --dy: 62px;   --t: 19s; --d: -8s; }
+.fireflies span:nth-child(3) { --x: 68%; --y: 13%; --dx: 128px; --dy: 88px;   --t: 25s; --d: -5s; --g: 2.8s; }
+.fireflies span:nth-child(4) { --x: 6%;  --y: 48%; --dx: 112px; --dy: -54px;  --t: 21s; --d: -11s; }
+.fireflies span:nth-child(5) { --x: 46%; --y: 71%; --dx: 8px;   --dy: 26px;   --t: 18s; --d: -4s; --g: 4.4s; }
+.fireflies span:nth-child(6) { --x: 88%; --y: 36%; --dx: -96px; --dy: 70px;   --t: 26s; --d: -14s; }
+.fireflies span:nth-child(7) { --x: 55%; --y: 27%; --dx: -70px; --dy: -66px;  --t: 20s; --d: -7s; --g: 3s; }
+.fireflies span:nth-child(8) { --x: 24%; --y: 84%; --dx: 86px;  --dy: -40px;  --t: 23s; --d: -1s; }
+
+.glitters span:nth-child(1)  { --x: 23%; --y: 37%; --s: 14px; --g: 4.2s; --d: -0.6s; }
+.glitters span:nth-child(2)  { --x: 61%; --y: 33%; --s: 10px; --g: 5s;   --d: -2.4s; }
+.glitters span:nth-child(3)  { --x: 84%; --y: 24%; --s: 9px;  --g: 3.6s; --d: -1.4s; }
+.glitters span:nth-child(4)  { --x: 12%; --y: 12%; --s: 16px; --g: 4.6s; --d: -3.6s; }
+.glitters span:nth-child(5)  { --x: 44%; --y: 19%; --s: 8px;  --g: 3.2s; --d: -4.1s; }
+.glitters span:nth-child(6)  { --x: 73%; --y: 55%; --s: 12px; --g: 4.4s; --d: -2.1s; }
+.glitters span:nth-child(7)  { --x: 91%; --y: 68%; --s: 10px; --g: 3.9s; --d: -0.2s; }
+.glitters span:nth-child(8)  { --x: 34%; --y: 62%; --s: 13px; --g: 4.8s; --d: -3.3s; }
+.glitters span:nth-child(9)  { --x: 5%;  --y: 72%; --s: 11px; --g: 4.1s; --d: -1.1s; }
+.glitters span:nth-child(10) { --x: 51%; --y: 48%; --s: 9px;  --g: 3.4s; --d: -2.8s; }
+.glitters span:nth-child(11) { --x: 66%; --y: 8%;  --s: 10px; --g: 4.7s; --d: -4.4s; }
+.glitters span:nth-child(12) { --x: 28%; --y: 91%; --s: 12px; --g: 3.7s; --d: -0.9s; }
+
+.pollens span:nth-child(1) { --x: 89%; --y: 79%; --s: 3px; --t: 32s; --d: -17s; }
+.pollens span:nth-child(2) { --x: 57%; --y: 57%; --s: 4px; --t: 27s; --d: -12s; }
+.pollens span:nth-child(3) { --x: 8%;  --y: 59%; --s: 5px; --t: 34s; --d: -15s; }
+.pollens span:nth-child(4) { --x: 39%; --y: 67%; --s: 3px; --t: 25s; --d: -18s; }
+.pollens span:nth-child(5) { --x: 21%; --y: 63%; --s: 4px; --t: 29s; --d: -9s; }
+.pollens span:nth-child(6) { --x: 47%; --y: 12%; --s: 3px; --t: 31s; --d: -4s; }
+.pollens span:nth-child(7) { --x: 72%; --y: 41%; --s: 5px; --t: 26s; --d: -21s; }
+.pollens span:nth-child(8) { --x: 94%; --y: 52%; --s: 3px; --t: 28s; --d: -6s; }
+
+/* bubbles: real illustrated glass spheres rising from the pond */
+.bubbles img {
+  position: absolute;
+  left: var(--x);
+  bottom: -120px;
+  width: var(--s);
+  opacity: 0;
+  animation: bubbleRise var(--t, 28s) ease-in-out var(--d, 0s) infinite;
+}
+
+.bubbles img:nth-child(1) { --x: 14%; --s: 54px; --t: 30s; --d: -3s; }
+.bubbles img:nth-child(2) { --x: 36%; --s: 30px; --t: 24s; --d: -12s; }
+.bubbles img:nth-child(3) { --x: 58%; --s: 74px; --t: 34s; --d: -21s; }
+.bubbles img:nth-child(4) { --x: 78%; --s: 40px; --t: 26s; --d: -7s; }
+.bubbles img:nth-child(5) { --x: 92%; --s: 24px; --t: 22s; --d: -16s; }
+
+
+/* ---------------------------------------------------------------------
+   8. FOREGROUND FERNS  (closest layer — drawn IN FRONT of the content)
+   Dark, out-of-focus fronds at the lower corners create the last depth
+   plane and frame the composition.
+   --------------------------------------------------------------------- */
+.fern {
+  position: absolute;
+  z-index: 14;
+  bottom: -7%;
+  width: clamp(150px, 20vw, 310px);
+  filter: brightness(0.3) saturate(0.75) blur(0.7px);
+  transform-origin: 50% 100%;
+  animation: swaySprig 8s ease-in-out infinite alternate;
+}
+
+.fern-left {
+  left: -4%;
+  transform: rotate(-3deg);
+}
+
+.fern-right {
+  right: -4%;
+  transform: scaleX(-1) rotate(-3deg);
+  animation-name: swaySprigFlip;
+}
+
+/* smaller, darker grass tufts just inside the ferns */
+.grass {
+  position: absolute;
+  z-index: 15;
+  bottom: -3%;
+  width: clamp(88px, 11vw, 168px);
+  filter: brightness(0.24) saturate(0.7) blur(1.4px);
+  transform-origin: 50% 100%;
+  animation: swaySprig 7s ease-in-out infinite alternate;
+}
+
+.grass-left {
+  left: 13%;
+}
+
+.grass-right {
+  right: 15%;
+  transform: scaleX(-1);
+  animation-name: swaySprigFlip;
+}
+/* ---------------------------------------------------------------------
+   9. HERO CONTENT   (CSS GRID)
+   Two columns on desktop: the portrait arch, then the introduction.
+   --------------------------------------------------------------------- */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+
+/* ---------------------------------------------------------------------
+   10. THE PORTRAIT ARCHWAY
+   The photo sits inside a glowing arched "garden door", crowned with
+   two pink lilies.
+   --------------------------------------------------------------------- */
+.arch {
+  position: relative;
+  isolation: isolate;
+  justify-self: end;
+  width: 100%;
+  max-width: 400px;
+  animation: riseIn 1.5s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+/* the gold-to-blush frame (Box Model: its padding is the frame thickness) */
+.arch-frame {
+  position: relative;
+  padding: clamp(8px, 1vw, 13px);
+  border-radius: 999px 999px 14px 14px;
+  background: linear-gradient(158deg,
+              #f2dda6 0%, #f6cdd6 30%, #dcb870 58%,
+              #f6cdd6 80%, #f2dda6 100%);
+  box-shadow:
+    0 0 32px 8px rgba(255, 196, 224, 0.32),
+    0 0 90px 22px rgba(220, 184, 112, 0.26),
+    0 26px 54px rgba(0, 0, 0, 0.5);
+  animation: haloBreathe 8s ease-in-out infinite alternate;
+}
+
+/* the window itself — inherits the arch shape, clips the photo */
+.arch-inner {
+  overflow: hidden;
+  border-radius: inherit;
+  border: 4px solid rgba(251, 243, 226, 0.85);
+  background-color: var(--forest);
+}
+
+.arch-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* a diagonal sheen that reads as glass over the portrait */
+.arch-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(115deg,
+              rgba(255, 255, 255, 0.2) 0 16%,
+              transparent 30% 68%,
+              rgba(255, 232, 170, 0.16) 78% 100%);
+}
+
+/* the warm light blooming out from behind the arch */
+.arch-halo {
+  position: absolute;
+  inset: -18%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+              rgba(255, 238, 180, 0.45),
+              rgba(255, 214, 150, 0.14) 46%,
+              transparent 70%);
+  filter: blur(14px);
+  animation: haloBreathe 9s ease-in-out infinite alternate;
+}
+
+/* two lilies tucked into the frame's corners */
+.arch-flower {
+  position: absolute;
+  z-index: 3;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+  animation: bob 7s ease-in-out infinite;
+}
+
+.arch-flower-a {
+  left: -13%;
+  bottom: -2%;
+  width: 34%;
+}
+
+.arch-flower-b {
+  right: -10%;
+  bottom: -7%;
+  width: 24%;
+  animation-delay: -3.5s;
+}
+
+
+/* ---------------------------------------------------------------------
+   11. INTRODUCTION TEXT + CALL TO ACTION
+   --------------------------------------------------------------------- */
+.intro {
+  position: relative;
+  isolation: isolate;
+  max-width: 34rem;
+}
+
+/* soft dark scrim so the words stay readable over the trees */
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -5rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at 35% 50%,
+              rgba(6, 22, 14, 0.8),
+              rgba(6, 22, 14, 0.34) 55%,
+              transparent 78%);
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: var(--gold-light);
+}
+
+.greeting::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+h1 {
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.08em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3rem, 7vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: transparent;
+  background: linear-gradient(103deg,
+              var(--cream) 24%,
+              var(--pink-pale) 44%,
+              var(--gold-light) 64%,
+              var(--cream) 84%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 16px rgba(0, 0, 0, 0.55));
+  animation: shimmerText 14s linear infinite;
+}
+
+.welcome {
+  margin-bottom: 1.15rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.22rem, 2.1vw, 1.6rem);
+  line-height: 1.42;
+  color: rgba(251, 243, 226, 0.96);
+}
+
+.description {
+  max-width: 42ch;
+  margin-bottom: 2.2rem;
+  font-size: clamp(0.94rem, 1.1vw, 1.06rem);
+  line-height: 1.85;
+  color: rgba(251, 243, 226, 0.8);
+}
+
+/* the pill: Box Model padding + a soft glow on hover */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 2.1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: #17251a;
+  background: linear-gradient(135deg,
+              var(--pink-pale) 0%, var(--dusty) 55%, var(--rose) 100%);
+  box-shadow: 0 10px 28px rgba(184, 95, 131, 0.42),
+              inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cta svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s ease;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(220, 184, 112, 0.6),
+              inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.cta:hover svg {
+  transform: translateX(4px);
+}
+
+.scroll-note {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2.6rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(251, 243, 226, 0.48);
+}
+
+.scroll-note::before {
+  content: "";
+  width: 1px;
+  height: 2.4rem;
+  background: linear-gradient(var(--gold), transparent);
+}
+
+/* staggered entrance: each line of the introduction rises in turn */
+.intro > * {
+  animation: riseIn 1.1s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+.intro .greeting      { animation-delay: 0.55s; }
+.intro h1             { animation-delay: 0.72s; }
+.intro .welcome       { animation-delay: 0.95s; }
+.intro .description   { animation-delay: 1.15s; }
+.intro .cta           { animation-delay: 1.3s; }
+.intro .scroll-note   { animation-delay: 1.6s; }
+/* ---------------------------------------------------------------------
+   12. KEYFRAME ANIMATIONS
+   Movements are slow and small on purpose — the garden should breathe,
+   not bounce. Anything that loops forever uses transform or opacity,
+   which the browser can animate smoothly.
+   --------------------------------------------------------------------- */
+
+/* content entrance */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* trees leaning in the breeze */
+@keyframes swayTrees {
+  from { transform: rotate(-0.5deg) scale(1.01); }
+  to   { transform: rotate(0.5deg) scale(1.01); }
+}
+
+/* light shafts widening and fading */
+@keyframes beams {
+  from { opacity: 0.45; transform: rotate(-1.6deg); }
+  to   { opacity: 1;    transform: rotate(1.6deg); }
+}
+
+/* a symmetric sway used by ferns and grass (rotate is its own property,
+   so a mirrored `transform` is not overwritten) */
+@keyframes swayRot {
+  from { rotate: -2.6deg; }
+  to   { rotate: 2.6deg; }
+}
+
+/* a leaning sway for the hanging sprigs */
+@keyframes swayLean {
+  from { rotate: 3.5deg; }
+  to   { rotate: 9deg; }
+}
+
+/* mushrooms swaying from their base */
+@keyframes swaySprig {
+  from { transform: rotate(-2.4deg); }
+  to   { transform: rotate(2.4deg); }
+}
+
+/* water shimmer drifting sideways */
+@keyframes shimmer {
+  to { transform: translateX(34px); }
+}
+
+/* a ripple opening outwards and vanishing */
+@keyframes ripple {
+  0%   { transform: scale(0.25); opacity: 0.75; }
+  100% { transform: scale(1.3);  opacity: 0; }
+}
+
+/* pads and lilies breathing on the water */
+@keyframes floatPad {
+  from { transform: translateY(0)     rotate(-1.2deg); }
+  to   { transform: translateY(-6px)  rotate(1.6deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0)    rotate(-1.6deg); }
+  50%      { transform: translateY(-7px) rotate(1.6deg); }
+}
+
+/* the shared drifting path for fairies, butterflies and fireflies.
+   Each element changes the shape of the loop with --dx / --dy. */
+@keyframes glide {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  25%      { transform: translate3d(calc(var(--dx, 60px) * 0.45),
+                                   calc(var(--dy, 40px) * -0.5), 0) rotate(4deg); }
+  50%      { transform: translate3d(calc(var(--dx, 60px) * 1.1),
+                                   var(--dy, 40px), 0) rotate(-2deg); }
+  75%      { transform: translate3d(calc(var(--dx, 60px) * 0.35),
+                                   calc(var(--dy, 40px) * 1.5), 0) rotate(3deg); }
+}
+
+/* butterflies closing and opening their wings */
+@keyframes flap {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0.42); }
+}
+
+/* firefly pulse */
+@keyframes flicker {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 1; }
+}
+
+/* glitter appearing, turning, disappearing */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1)   rotate(45deg); }
+}
+
+/* pollen rising on warm air */
+@keyframes driftUp {
+  0%   { opacity: 0;   transform: translate(0, 0); }
+  15%  { opacity: 0.9; }
+  70%  { opacity: 0.6; }
+  100% { opacity: 0;   transform: translate(42px, -70vh); }
+}
+
+/* bubbles floating up out of the pond */
+@keyframes bubbleRise {
+  0%   { opacity: 0;   transform: translate(0, 0) scale(0.85); }
+  12%  { opacity: 0.9; }
+  50%  { opacity: 0.85; transform: translate(-26px, -45vh) scale(1); }
+  88%  { opacity: 0.7; }
+  100% { opacity: 0;   transform: translate(20px, -95vh) scale(1.08); }
+}
+
+/* the arch glow softly breathing */
+@keyframes haloBreathe {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+/* the gradient sweeping slowly across the big heading */
+@keyframes shimmerText {
+  to { background-position: 220% 0; }
+}
+
+
+/* ---------------------------------------------------------------------
+   13. REDUCED MOTION
+   Visitors who ask their system for less motion get a still garden.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bubbles img { opacity: 0.55; }
+  .glitters span { opacity: 0.5; }
+}
+
+
+/* ---------------------------------------------------------------------
+   14. RESPONSIVE
+   Three layouts: desktop (default), tablet, mobile.
+   --------------------------------------------------------------------- */
+
+/* ---------- TABLET: stack the two columns, keep everything centred ---------- */
+@media (max-width: 1080px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(2rem, 5vw, 3.2rem);
+    text-align: center;
+    max-width: 620px;
+  }
+
+  .arch {
+    justify-self: center;
+    max-width: 330px;
+  }
+
+  .intro {
+    max-width: 34rem;
+  }
+
+  .greeting {
+    justify-content: center;
+  }
+
+  .description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .scroll-note {
+    justify-content: center;
+  }
+
+  .intro::before {
+    inset: -3rem -2.5rem;
+  }
+
+  .hero {
+    padding-bottom: clamp(11rem, 24vh, 17rem);
+  }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 760px) {
+  .site-header {
+    justify-content: center;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .logo small {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 0.95rem;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding-top: 7.5rem;
+    padding-bottom: clamp(9rem, 22vh, 13rem);
+  }
+
+  .pond {
+    height: 38%;
+  }
+
+  /* fewer decorations, so the scene stays balanced instead of crowded */
+  .fairy-b,
+  .butterfly-c,
+  .deer,
+  .grass,
+  .sprig-right {
+    display: none;
+  }
+
+  .fern {
+    width: clamp(112px, 27vw, 180px);
+    bottom: -5%;
+  }
+
+  .house {
+    right: 5%;
+    width: clamp(72px, 15vw, 108px);
+  }
+
+  .pad-4,
+  .mushroom-3 {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 8.5rem 1.1rem clamp(8rem, 20vh, 11rem);
+  }
+
+  h1 {
+    font-size: clamp(2.7rem, 12.5vw, 3.5rem);
+  }
+
+  .arch {
+    max-width: 262px;
+  }
+
+  .intro::before {
+    inset: -2rem -1rem;
+  }
+
+  .description {
+    margin-bottom: 1.8rem;
+    font-size: 0.92rem;
+  }
+
+  .scroll-note {
+    display: none;
+  }
+
+  .fern {
+    width: 118px;
+    opacity: 0.85;
+  }
+
+  .pond {
+    height: 32%;
+  }
+
+  .pad-2,
+  .lily-3,
+  .mushroom-2 {
+    display: none;
+  }
+
+  .bubbles img:nth-child(4),
+  .bubbles img:nth-child(5) {
+    display: none;
+  }
+}
+
+
+
+/* =====================================================================
+   ANGEL — AN ENCHANTED PORTFOLIO
+   ABOUT ME — PART 2
+   Matching the HOME / HERO enchanted garden design
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. ABOUT SECTION — ENCHANTED FOREST BACKGROUND
+   --------------------------------------------------------------------- */
+
+.about-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(6rem, 10vw, 9rem) clamp(1.25rem, 5vw, 4.5rem);
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 45% 25% at 50% 0%,
+      rgba(255, 224, 164, 0.19), transparent 75%),
+    radial-gradient(ellipse 35% 30% at 5% 45%,
+      rgba(213, 143, 162, 0.12), transparent 75%),
+    radial-gradient(ellipse 40% 30% at 95% 70%,
+      rgba(77, 138, 83, 0.2), transparent 75%),
+    linear-gradient(180deg,
+      #102d1c 0%,
+      #0a2418 35%,
+      #071b14 72%,
+      #061410 100%);
+}
+
+/* Soft forest-light texture */
+.about-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.7;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 238, 180, 0.18) 0 1px, transparent 3px),
+    radial-gradient(circle at 82% 12%, rgba(246, 205, 214, 0.2) 0 1px, transparent 3px),
+    radial-gradient(circle at 66% 38%, rgba(255, 238, 180, 0.16) 0 1px, transparent 3px),
+    radial-gradient(circle at 23% 72%, rgba(246, 205, 214, 0.15) 0 1px, transparent 3px),
+    radial-gradient(circle at 91% 83%, rgba(255, 238, 180, 0.2) 0 1px, transparent 3px);
+  background-size: 180px 180px, 230px 230px, 200px 200px,
+                   260px 260px, 190px 190px;
+}
+
+/* Shadowy garden foliage along the bottom */
+.about-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: -5%;
+  right: -5%;
+  bottom: -5rem;
+  height: 15rem;
+  opacity: 0.65;
+  background:
+    radial-gradient(ellipse at 8% 100%, #020e09 0 18%, transparent 19%),
+    radial-gradient(ellipse at 25% 100%, #06140d 0 22%, transparent 23%),
+    radial-gradient(ellipse at 75% 100%, #06140d 0 23%, transparent 24%),
+    radial-gradient(ellipse at 94% 100%, #020e09 0 19%, transparent 20%);
+}
+
+/* Warm sunlight drifting behind the content */
+.about-sunlight {
+  position: absolute;
+  z-index: 0;
+  inset: -12% -8% 35%;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  background: conic-gradient(
+    from 155deg at 50% -10%,
+    transparent 0deg,
+    rgba(255, 238, 180, 0.14) 5deg,
+    transparent 11deg,
+    transparent 17deg,
+    rgba(255, 238, 180, 0.12) 22deg,
+    transparent 29deg,
+    rgba(246, 205, 214, 0.1) 35deg,
+    transparent 42deg,
+    transparent 360deg
+  );
+  animation: aboutBeams 13s ease-in-out infinite alternate;
+}
+
+/* Floating sparkles */
+.about-sparkles {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.about-sparkles span {
+  position: absolute;
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(242, 221, 166, 0.8);
+  animation: aboutTwinkle 4s ease-in-out infinite;
+}
+
+.about-sparkles span:nth-child(1) {
+  top: 9%;
+  left: 9%;
+  font-size: 1.2rem;
+  animation-delay: -1s;
+}
+
+.about-sparkles span:nth-child(2) {
+  top: 20%;
+  right: 13%;
+  font-size: 1.7rem;
+  color: var(--pink-pale);
+  animation-delay: -2.5s;
+}
+
+.about-sparkles span:nth-child(3) {
+  top: 43%;
+  left: 4%;
+  font-size: 1rem;
+  animation-delay: -0.5s;
+}
+
+.about-sparkles span:nth-child(4) {
+  top: 61%;
+  right: 6%;
+  font-size: 1.3rem;
+  color: var(--pink-pale);
+  animation-delay: -3s;
+}
+
+.about-sparkles span:nth-child(5) {
+  bottom: 18%;
+  left: 16%;
+  font-size: 1.5rem;
+  animation-delay: -1.8s;
+}
+
+.about-sparkles span:nth-child(6) {
+  bottom: 8%;
+  right: 21%;
+  font-size: 1rem;
+  animation-delay: -2.2s;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. SECTION HEADINGS
+   --------------------------------------------------------------------- */
+
+.about-heading,
+.subsection-heading {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.about-heading {
+  max-width: 760px;
+  margin-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.about-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  color: var(--gold-light);
+}
+
+.about-eyebrow::before,
+.about-eyebrow::after {
+  content: "";
+  width: clamp(1.5rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.about-eyebrow::after {
+  transform: rotate(180deg);
+}
+
+.about-heading h2 {
+  margin-bottom: 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(
+    105deg,
+    var(--cream),
+    var(--pink-pale) 42%,
+    var(--gold-light) 70%,
+    var(--cream)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.35));
+  animation: shimmerText 14s linear infinite;
+  background-size: 220% 100%;
+}
+
+.about-heading > p:last-child,
+.subsection-heading > p:last-child {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  color: rgba(251, 243, 226, 0.75);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. ABOUT STORY — PORTRAIT AND INTRODUCTION
+   --------------------------------------------------------------------- */
+
+.about-story {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 7rem);
+  max-width: 1120px;
+  margin: 0 auto clamp(8rem, 12vw, 11rem);
+}
+
+/* Portrait area */
+.about-portrait-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.about-portrait-area::before {
+  content: "✧";
+  position: absolute;
+  top: 8%;
+  left: 2%;
+  color: var(--gold-light);
+  font-size: 2rem;
+  text-shadow: 0 0 20px rgba(242, 221, 166, 0.8);
+  animation: aboutTwinkle 4s ease-in-out infinite;
+}
+
+.about-portrait-area::after {
+  content: "🦋";
+  position: absolute;
+  top: 14%;
+  right: 0;
+  font-size: 2rem;
+  filter: drop-shadow(0 0 12px rgba(246, 205, 214, 0.7));
+  animation: aboutButterfly 7s ease-in-out infinite;
+}
+
+/* Hide the checkbox but keep it functional */
+.portrait-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Glowing portrait frame */
+.about-portrait-frame {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: min(100%, 350px);
+  padding: 11px;
+  cursor: pointer;
+  border-radius: 999px 999px 18px 18px;
+  background: linear-gradient(
+    145deg,
+    var(--gold-light) 0%,
+    var(--pink-pale) 28%,
+    var(--gold) 52%,
+    var(--dusty) 76%,
+    var(--gold-light) 100%
+  );
+  box-shadow:
+    0 0 25px 6px rgba(246, 205, 214, 0.28),
+    0 0 70px 18px rgba(220, 184, 112, 0.2),
+    0 25px 55px rgba(0, 0, 0, 0.48),
+    inset 0 0 12px rgba(255, 255, 255, 0.45);
+  animation: haloBreathe 8s ease-in-out infinite alternate;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.about-portrait-frame:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 0 35px 10px rgba(246, 205, 214, 0.4),
+    0 0 95px 24px rgba(220, 184, 112, 0.3),
+    0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.portrait-inner {
+  overflow: hidden;
+  border: 4px solid rgba(251, 243, 226, 0.85);
+  border-radius: inherit;
+  background: var(--forest);
+}
+
+.about-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1s ease, filter 0.8s ease;
+}
+
+.about-portrait-frame:hover .about-photo {
+  transform: scale(1.055);
+  filter: brightness(1.08) saturate(1.08);
+}
+
+/* Glass-like light over the photo */
+.portrait-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.2) 0 15%,
+    transparent 32% 68%,
+    rgba(255, 232, 170, 0.15) 82% 100%
+  );
+}
+
+/* Flowers and butterfly around the portrait */
+.portrait-flower {
+  position: absolute;
+  z-index: 3;
+  color: var(--pink-pale);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  text-shadow:
+    0 0 12px rgba(246, 205, 214, 0.8),
+    0 5px 12px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 0 8px rgba(246, 205, 214, 0.45));
+  animation: bob 7s ease-in-out infinite;
+}
+
+.flower-one {
+  left: -11%;
+  bottom: 5%;
+}
+
+.flower-two {
+  right: -10%;
+  top: 13%;
+  font-size: 2.7rem;
+  color: var(--gold-light);
+  animation-delay: -3s;
+}
+
+.portrait-butterfly {
+  position: absolute;
+  z-index: 4;
+  top: 5%;
+  right: -15%;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 12px rgba(246, 205, 214, 0.8));
+  animation: aboutButterfly 8s ease-in-out infinite;
+}
+
+.portrait-hint {
+  margin-top: 1.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  color: var(--gold-light);
+  opacity: 0.8;
+  text-align: center;
+  animation: aboutHint 3s ease-in-out infinite;
+}
+
+/* Clicking the portrait makes it float */
+.portrait-toggle:checked + .about-portrait-frame {
+  transform: translateY(-16px) rotate(1deg);
+  box-shadow:
+    0 0 40px 12px rgba(246, 205, 214, 0.45),
+    0 0 110px 28px rgba(220, 184, 112, 0.35),
+    0 35px 65px rgba(0, 0, 0, 0.5);
+  animation: portraitFloat 4s ease-in-out infinite;
+}
+
+.portrait-toggle:focus-visible + .about-portrait-frame {
+  outline: 2px solid var(--cream);
+  outline-offset: 7px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. ABOUT STORY TEXT
+   --------------------------------------------------------------------- */
+
+.about-story-content {
+  position: relative;
+  max-width: 590px;
+}
+
+.about-story-content::after {
+  content: "✧";
+  position: absolute;
+  right: 2%;
+  bottom: -3rem;
+  font-size: 2rem;
+  color: var(--gold-light);
+  opacity: 0.75;
+  animation: aboutTwinkle 4s ease-in-out infinite;
+}
+
+.about-small-title {
+  margin-bottom: 0.9rem;
+  font-size: 0.69rem;
+  font-weight: 400;
+  letter-spacing: 0.27em;
+  color: var(--gold-light);
+}
+
+.about-story-content h3 {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 5vw, 4.3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--cream);
+}
+
+.about-story-content h3 em {
+  display: block;
+  font-weight: 500;
+  color: var(--pink-pale);
+}
+
+.about-location {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.7rem;
+  font-size: 0.88rem;
+  color: rgba(251, 243, 226, 0.66);
+}
+
+/* Personality tags */
+.about-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.about-traits span {
+  padding: 0.48rem 0.9rem;
+  border: 1px solid rgba(220, 184, 112, 0.38);
+  border-radius: 999px;
+  color: var(--pink-pale);
+  background: linear-gradient(
+    135deg,
+    rgba(246, 205, 214, 0.1),
+    rgba(10, 31, 19, 0.45)
+  );
+  font-size: 0.78rem;
+  letter-spacing: 0.035em;
+  box-shadow: inset 0 0 12px rgba(246, 205, 214, 0.035);
+  transition: background 0.35s ease, transform 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.about-traits span:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink-pale);
+  background: rgba(184, 95, 131, 0.25);
+}
+
+/* Story paragraph */
+.about-description {
+  padding: 1.5rem 1.6rem;
+  border-left: 2px solid var(--gold);
+  background: linear-gradient(
+    90deg,
+    rgba(220, 184, 112, 0.1),
+    rgba(10, 31, 19, 0.05)
+  );
+}
+
+.about-description h4 {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.about-description p {
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: rgba(251, 243, 226, 0.8);
+}
+
+/* Night owl note */
+.about-night-note {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.6rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(246, 205, 214, 0.24);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 0% 50%,
+      rgba(184, 95, 131, 0.2), transparent 65%),
+    rgba(6, 20, 16, 0.48);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.18),
+    inset 0 0 18px rgba(246, 205, 214, 0.035);
+}
+
+.moon-icon {
+  flex: 0 0 auto;
+  font-size: 2.7rem;
+  line-height: 1;
+  color: var(--gold-light);
+  text-shadow: 0 0 20px rgba(242, 221, 166, 0.6);
+  animation: moonGlow 4s ease-in-out infinite alternate;
+}
+
+.about-night-note strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--pink-pale);
+}
+
+.about-night-note p {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: rgba(251, 243, 226, 0.72);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. EDUCATIONAL JOURNEY
+   --------------------------------------------------------------------- */
+
+.education-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto clamp(8rem, 12vw, 11rem);
+}
+
+.subsection-heading {
+  margin-bottom: 3.5rem;
+}
+
+.subsection-heading h3 {
+  margin-bottom: 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--cream);
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.education-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0.85rem 0.85rem 1.6rem;
+  border: 1px solid rgba(220, 184, 112, 0.28);
+  border-radius: 15px;
+  text-align: center;
+  background:
+    linear-gradient(155deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(10, 31, 19, 0.55) 55%),
+    rgba(6, 20, 16, 0.45);
+  box-shadow:
+    0 18px 35px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.5s ease, border-color 0.5s ease,
+              box-shadow 0.5s ease;
+}
+
+.education-card::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: -30%;
+  width: 160%;
+  height: 90%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse,
+    rgba(246, 205, 214, 0.12),
+    transparent 65%
+  );
+  transition: opacity 0.5s ease;
+}
+
+.education-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(242, 221, 166, 0.75);
+  box-shadow:
+    0 25px 48px rgba(0, 0, 0, 0.38),
+    0 0 28px rgba(220, 184, 112, 0.12);
+}
+
+/* School photographs */
+.education-photo-frame {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+  border-radius: 10px;
+  border: 2px solid rgba(220, 184, 112, 0.52);
+  background: var(--forest-mid);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.education-photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.8s ease, filter 0.6s ease;
+}
+
+.education-card:hover .education-photo-frame img {
+  transform: scale(1.06);
+  filter: brightness(1.08) saturate(1.08);
+}
+
+.education-flower,
+.education-butterfly {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(246, 205, 214, 0.7));
+}
+
+.education-flower {
+  left: 0.55rem;
+  bottom: 0.35rem;
+  font-size: 1.8rem;
+  color: var(--pink-pale);
+  animation: bob 6s ease-in-out infinite;
+}
+
+.education-butterfly {
+  top: 0.45rem;
+  right: 0.55rem;
+  font-size: 1.5rem;
+  animation: aboutButterfly 7s ease-in-out infinite;
+}
+
+.education-number {
+  margin-bottom: 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+}
+
+.education-card h4 {
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-weight: 500;
+  color: var(--pink-pale);
+}
+
+.school-name {
+  font-size: 0.9rem;
+  color: var(--cream);
+}
+
+.school-detail {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: rgba(251, 243, 226, 0.65);
+}
+
+.education-decoration {
+  display: block;
+  margin-top: 1.2rem;
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.4em;
+  opacity: 0.85;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. THINGS I LOVE — INTEREST CARDS
+   --------------------------------------------------------------------- */
+
+.interests-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.interests-section .subsection-heading {
+  margin-bottom: 3rem;
+}
+
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.interest-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 205px;
+  padding: 1.8rem 1.35rem;
+  border: 1px solid rgba(220, 184, 112, 0.25);
+  border-radius: 14px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%,
+      rgba(246, 205, 214, 0.13),
+      transparent 70%),
+    linear-gradient(145deg,
+      rgba(27, 66, 38, 0.55),
+      rgba(6, 20, 16, 0.78));
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.45s ease, border-color 0.45s ease,
+              box-shadow 0.45s ease, background 0.45s ease;
+}
+
+.interest-card::before {
+  content: "✧";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.85rem;
+  font-size: 1rem;
+  color: var(--gold-light);
+  opacity: 0.55;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.interest-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2.8rem;
+  width: 9rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: rgba(184, 95, 131, 0.16);
+  filter: blur(25px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.interest-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(246, 205, 214, 0.65);
+  background:
+    radial-gradient(circle at 50% 0%,
+      rgba(246, 205, 214, 0.2),
+      transparent 75%),
+    linear-gradient(145deg,
+      rgba(43, 97, 54, 0.72),
+      rgba(6, 20, 16, 0.85));
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(246, 205, 214, 0.1);
+}
+
+.interest-card:hover::before {
+  opacity: 1;
+  transform: rotate(90deg) scale(1.3);
+}
+
+.interest-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.3rem;
+  height: 3.3rem;
+  margin: 0 auto 1rem;
+  border: 1px solid rgba(220, 184, 112, 0.5);
+  border-radius: 50%;
+  color: var(--pink-pale);
+  background: rgba(246, 205, 214, 0.09);
+  box-shadow:
+    0 0 18px rgba(246, 205, 214, 0.12),
+    inset 0 0 12px rgba(246, 205, 214, 0.08);
+  font-size: 1.45rem;
+  transition: transform 0.5s ease, background 0.5s ease;
+}
+
+.interest-card:hover .interest-icon {
+  transform: translateY(-4px) rotate(8deg);
+  background: rgba(184, 95, 131, 0.25);
+}
+
+.interest-card h4 {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--gold-light);
+}
+
+.interest-card p {
+  position: relative;
+  z-index: 1;
+  font-size: 0.83rem;
+  line-height: 1.7;
+  color: rgba(251, 243, 226, 0.72);
+}
+
+
+/* ---------------------------------------------------------------------
+   7. ANIMATIONS — ABOUT SECTION
+   --------------------------------------------------------------------- */
+
+@keyframes aboutBeams {
+  from {
+    opacity: 0.3;
+    transform: rotate(-1.5deg);
+  }
+  to {
+    opacity: 0.7;
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes aboutTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(25deg);
+  }
+}
+
+@keyframes aboutButterfly {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  35% {
+    transform: translate(-12px, -16px) rotate(8deg);
+  }
+  70% {
+    transform: translate(10px, -25px) rotate(-4deg);
+  }
+}
+
+@keyframes aboutHint {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes portraitFloat {
+  0%, 100% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-27px) rotate(-1deg);
+  }
+}
+
+@keyframes moonGlow {
+  from {
+    text-shadow: 0 0 10px rgba(242, 221, 166, 0.35);
+  }
+  to {
+    text-shadow:
+      0 0 25px rgba(242, 221, 166, 0.9),
+      0 0 45px rgba(246, 205, 214, 0.35);
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   8. RESPONSIVE DESIGN
+   --------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .about-story {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem;
+  }
+
+  .about-portrait-frame {
+    max-width: 300px;
+  }
+
+  .interests-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .about-section {
+    padding: 6rem 1.4rem;
+  }
+
+  .about-heading {
+    margin-bottom: 4rem;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 3.5rem;
+    margin-bottom: 7rem;
+  }
+
+  .about-portrait-frame {
+    max-width: 285px;
+  }
+
+  .about-story-content {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+  }
+
+  .about-location {
+    justify-content: center;
+  }
+
+  .about-traits {
+    justify-content: center;
+  }
+
+  .about-description {
+    text-align: left;
+  }
+
+  .about-night-note {
+    text-align: left;
+  }
+
+  .education-section {
+    margin-bottom: 7rem;
+  }
+
+  .education-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .education-card:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+
+  .interests-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .about-section {
+    padding: 5rem 1.1rem;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(2.7rem, 12vw, 3.7rem);
+  }
+
+  .about-eyebrow {
+    font-size: 0.59rem;
+    letter-spacing: 0.2em;
+    gap: 0.55rem;
+  }
+
+  .about-story-content h3 {
+    font-size: 2.8rem;
+  }
+
+  .about-location {
+    font-size: 0.78rem;
+  }
+
+  .about-traits {
+    gap: 0.5rem;
+  }
+
+  .about-traits span {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .about-description {
+    padding: 1.2rem;
+  }
+
+  .about-description p {
+    font-size: 0.88rem;
+  }
+
+  .about-night-note {
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+
+  .moon-icon {
+    font-size: 2.2rem;
+  }
+
+  .about-night-note strong {
+    font-size: 1.2rem;
+  }
+
+  .about-night-note p {
+    font-size: 0.79rem;
+  }
+
+  .education-grid {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+    margin: 0 auto;
+  }
+
+  .education-card:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .education-card h4 {
+    font-size: 1.8rem;
+  }
+
+  .interests-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .interest-card {
+    min-height: 180px;
+  }
+
+  .about-sparkles span:nth-child(3),
+  .about-sparkles span:nth-child(4) {
+    display: none;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   9. ACCESSIBILITY — REDUCED MOTION
+   --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section *,
+  .about-section *::before,
+  .about-section *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =====================================================================
+   ANGEL — AN ENCHANTED PORTFOLIO
+   PART 3 — SKILLS
+   ENCHANTED FOREST DESIGN
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. SKILLS SECTION BACKGROUND
+   --------------------------------------------------------------------- */
+
+.skills-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(5rem, 9vw, 8rem) clamp(1.2rem, 5vw, 4.5rem) 5rem;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 20, 14, 0.70),
+            rgba(5, 20, 14, 0.84)
+        ),
+        url("images/forest bg.jpg") center 48% / cover no-repeat,
+        #071810;
+
+    background-attachment: scroll;
+}
+
+.skills-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 18%,
+      rgba(246, 205, 214, 0.16),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 65%,
+      rgba(220, 184, 112, 0.15),
+      transparent 30%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(6, 20, 16, 0.12),
+      transparent 50%,
+      rgba(6, 20, 16, 0.2)
+    );
+}
+
+
+/* ---------------------------------------------------------------------
+   2. SKILLS HEADING
+   --------------------------------------------------------------------- */
+
+.skills-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.skills-heading h2 {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.08;
+
+  color: transparent;
+  background: linear-gradient(
+    105deg,
+    var(--cream),
+    var(--pink-pale) 38%,
+    var(--gold-light) 70%,
+    var(--cream)
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 220% 100%;
+
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
+  animation: shimmerText 14s linear infinite;
+}
+
+.skills-heading p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.8;
+  color: rgba(251, 243, 226, 0.82);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. SKILLS GROUP LAYOUT
+   --------------------------------------------------------------------- */
+
+.skills-groups {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.3rem, 2.5vw, 2rem);
+
+  width: min(1150px, 100%);
+  margin: 0 auto;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. SKILL PANELS
+   --------------------------------------------------------------------- */
+
+.skill-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid rgba(246, 205, 214, 0.27);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(246, 205, 214, 0.09),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(13, 45, 27, 0.88),
+      rgba(4, 20, 14, 0.91)
+    );
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.skill-panel::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: rgba(246, 205, 214, 0.08);
+  filter: blur(35px);
+}
+
+.skill-panel:hover {
+  transform: translateY(-7px);
+  border-color: rgba(246, 205, 214, 0.65);
+
+  box-shadow:
+    0 25px 48px rgba(0, 0, 0, 0.38),
+    0 0 25px rgba(213, 143, 162, 0.13);
+}
+
+.skill-panel h3 {
+  position: relative;
+  margin-bottom: 1.8rem;
+  padding-bottom: 0.9rem;
+
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--pink-pale);
+
+  border-bottom: 1px solid rgba(220, 184, 112, 0.4);
+}
+
+/* Technical Skills occupies the full row */
+
+.skill-panel-technical {
+  grid-column: 1 / -1;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. SKILL LIST AND LABELS
+   --------------------------------------------------------------------- */
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+.skill-item {
+  position: relative;
+  width: 100%;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  margin-bottom: 0.7rem;
+
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: var(--cream);
+}
+
+.skill-label span:last-child {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. CUSTOM PROGRESS BARS
+   --------------------------------------------------------------------- */
+
+.skill-track {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+
+  border: 1px solid rgba(251, 243, 226, 0.12);
+  border-radius: 50px;
+
+  background: rgba(251, 243, 226, 0.12);
+
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.38);
+}
+
+.skill-track span {
+  display: block;
+  width: var(--level);
+  height: 100%;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    var(--rose),
+    var(--dusty),
+    var(--blush),
+    var(--gold),
+    var(--sage)
+  );
+
+  box-shadow:
+    0 0 9px rgba(246, 205, 214, 0.65),
+    0 0 18px rgba(220, 184, 112, 0.3);
+
+  transform-origin: left;
+  animation: skillGrow 1.7s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  transition: filter 0.35s ease;
+}
+
+.skill-item:hover .skill-track span {
+  filter: brightness(1.2);
+}
+
+
+/* ---------------------------------------------------------------------
+   7. BEGINNER SKILLS
+   --------------------------------------------------------------------- */
+
+.skill-beginner {
+  color: var(--gold-light) !important;
+  font-family: var(--font-display);
+  font-size: 1.05rem !important;
+  font-style: italic;
+}
+
+.beginner-note {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(251, 243, 226, 0.65);
+}
+
+
+/* ---------------------------------------------------------------------
+   8. ENCHANTED DECORATIONS
+   --------------------------------------------------------------------- */
+
+.skills-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skills-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+
+  background: var(--gold-light);
+
+  box-shadow:
+    0 0 8px 3px rgba(242, 221, 166, 0.6),
+    0 0 20px rgba(242, 221, 166, 0.35);
+
+  animation: skillFirefly 6s ease-in-out infinite;
+}
+
+.skills-sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+
+  background: var(--pink-pale);
+  transform: rotate(45deg);
+
+  box-shadow:
+    0 0 10px rgba(246, 205, 214, 0.8),
+    0 0 22px rgba(246, 205, 214, 0.35);
+
+  animation: skillTwinkle 3.5s ease-in-out infinite;
+}
+
+.skills-butterfly {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.85;
+
+  filter: drop-shadow(0 0 10px rgba(246, 205, 214, 0.65));
+
+  animation: skillButterfly 9s ease-in-out infinite;
+}
+
+.skills-mushroom {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.8;
+
+  filter: drop-shadow(0 0 10px rgba(220, 184, 112, 0.4));
+}
+
+
+/* ---------------------------------------------------------------------
+   9. CLOSING MESSAGE
+   --------------------------------------------------------------------- */
+
+.skills-footnote {
+  position: relative;
+  z-index: 2;
+
+  max-width: 700px;
+  margin: 3.5rem auto 0;
+  text-align: center;
+
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.7;
+
+  color: var(--pink-pale);
+  text-shadow: 0 0 15px rgba(246, 205, 214, 0.2);
+}
+
+
+/* ---------------------------------------------------------------------
+   10. SKILLS ANIMATIONS
+   --------------------------------------------------------------------- */
+
+@keyframes skillGrow {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: var(--level);
+  }
+}
+
+@keyframes skillFirefly {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate(0, 0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(22px, -18px);
+  }
+}
+
+@keyframes skillTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.65) rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(35deg);
+  }
+}
+
+@keyframes skillButterfly {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translate(35px, -24px) rotate(9deg);
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   11. RESPONSIVE DESIGN
+   --------------------------------------------------------------------- */
+
+@media (max-width: 800px) {
+  .skills-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-panel-technical {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .skills-section {
+    padding: 4.5rem 1rem;
+    background-attachment: scroll;
+  }
+
+  .skills-heading {
+    margin-bottom: 2.8rem;
+  }
+
+  .skills-heading h2 {
+    font-size: clamp(2.7rem, 11vw, 3.7rem);
+  }
+
+  .skill-panel {
+    padding: 1.3rem;
+    border-radius: 17px;
+  }
+
+  .skill-panel h3 {
+    font-size: 1.55rem;
+  }
+
+  .skill-label {
+    font-size: 0.82rem;
+  }
+
+  .skill-track {
+    height: 9px;
+  }
+
+  .skills-footnote {
+    margin-top: 2.5rem;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   12. ACCESSIBILITY
+   --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-section *,
+  .skills-section *::before,
+  .skills-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+
+/* =========================================================
+   ANGEL — AN ENCHANTED PORTFOLIO
+   PART 4 — PROJECTS
+   ========================================================= */
+
+.projects-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(6rem, 10vw, 9rem) clamp(1.2rem, 5vw, 4.5rem);
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 20, 14, 0.78),
+            rgba(5, 20, 14, 0.88)
+        ),
+        url("images/forest.svg") center / cover no-repeat,
+        #071810;
+}
+
+.projects-section::before,
+.contact-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(246, 205, 214, 0.13), transparent 30%),
+        radial-gradient(circle at 85% 70%, rgba(220, 184, 112, 0.13), transparent 32%);
+}
+
+.projects-atmosphere,
+.contact-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.projects-heading,
+.projects-grid,
+.projects-ending,
+.contact-heading,
+.contact-content,
+.contact-footer-message {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* PROJECTS HEADING */
+
+.projects-heading {
+    max-width: 790px;
+    margin: 0 auto 4.5rem;
+    text-align: center;
+}
+
+.projects-eyebrow,
+.contact-eyebrow {
+    display: inline-block;
+    margin-bottom: 1.2rem;
+    color: var(--gold-light);
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+}
+
+.projects-heading h2,
+.contact-heading h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7vw, 5.6rem);
+    font-weight: 500;
+    line-height: 1.08;
+    color: var(--cream);
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+.projects-heading h2 em,
+.contact-heading h2 em {
+    color: var(--pink-pale);
+    font-weight: 500;
+}
+
+.projects-heading p,
+.contact-heading p {
+    max-width: 620px;
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(251, 243, 226, 0.8);
+}
+
+.projects-heading-decoration,
+.contact-heading-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.8rem;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+}
+
+.projects-heading-decoration span,
+.contact-heading-decoration span {
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+
+/* PROJECT GRID */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+
+/* PROJECT CARDS */
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(220, 184, 112, 0.32);
+    border-radius: 20px;
+    background:
+        linear-gradient(145deg, rgba(23, 59, 35, 0.94), rgba(5, 22, 15, 0.97));
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition:
+        transform 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
+}
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -80px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(246, 205, 214, 0.1);
+    filter: blur(45px);
+    pointer-events: none;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(246, 205, 214, 0.7);
+    box-shadow:
+        0 30px 55px rgba(0, 0, 0, 0.42),
+        0 0 30px rgba(246, 205, 214, 0.12);
+}
+
+
+/* DECORATIVE PROJECT ART */
+
+.project-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 230px;
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid rgba(220, 184, 112, 0.25);
+}
+
+.project-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.8;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(246, 205, 214, 0.2), transparent 45%),
+        linear-gradient(135deg, rgba(32, 82, 48, 0.85), rgba(5, 22, 15, 0.95));
+}
+
+.project-art::after {
+    content: "✧     ·     ✦     ·     ✧";
+    position: absolute;
+    bottom: 1.2rem;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: rgba(242, 221, 166, 0.55);
+    letter-spacing: 0.8rem;
+    font-size: 0.8rem;
+}
+
+.project-number {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.4rem;
+    color: rgba(251, 243, 226, 0.7);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+}
+
+.project-art-symbol {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 9vw, 7.5rem);
+    line-height: 1;
+    color: var(--pink-pale);
+    text-shadow:
+        0 0 15px rgba(246, 205, 214, 0.6),
+        0 0 45px rgba(246, 205, 214, 0.28);
+    animation: projectSymbolFloat 5s ease-in-out infinite;
+}
+
+.project-art-caption {
+    position: absolute;
+    bottom: 3.1rem;
+    color: var(--gold-light);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+}
+
+.project-art-sparkle {
+    position: absolute;
+    top: 23%;
+    right: 24%;
+    color: var(--gold-light);
+    font-size: 2rem;
+    animation: projectSparkle 3.5s ease-in-out infinite;
+}
+
+.project-art-python::before {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(220, 184, 112, 0.2), transparent 43%),
+        linear-gradient(135deg, rgba(28, 75, 48, 0.95), rgba(5, 20, 15, 0.98));
+}
+
+.project-art-introduction::before {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(246, 205, 214, 0.22), transparent 45%),
+        linear-gradient(135deg, rgba(90, 43, 65, 0.75), rgba(7, 28, 19, 0.98));
+}
+
+.project-art-multimedia::before {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(220, 184, 112, 0.2), transparent 45%),
+        linear-gradient(135deg, rgba(38, 69, 65, 0.95), rgba(8, 25, 20, 0.98));
+}
+
+.project-art-portfolio::before {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(246, 205, 214, 0.22), transparent 45%),
+        linear-gradient(135deg, rgba(54, 77, 43, 0.95), rgba(7, 24, 16, 0.98));
+}
+
+.project-art-portfolio .project-art-symbol {
+    font-size: 7rem;
+    font-style: italic;
+}
+
+
+/* PROJECT CARD CONTENT */
+
+.project-card-content {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.project-category {
+    display: inline-block;
+    margin-bottom: 0.85rem;
+    color: var(--gold-light);
+    font-size: 0.63rem;
+    letter-spacing: 0.2em;
+}
+
+.project-card-content h3 {
+    margin-bottom: 0.9rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--pink-pale);
+}
+
+.project-card-content p {
+    min-height: 125px;
+    font-size: 0.91rem;
+    line-height: 1.85;
+    color: rgba(251, 243, 226, 0.77);
+}
+
+
+/* PROJECT TAGS */
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1.4rem 0 1.7rem;
+}
+
+.project-tags span {
+    padding: 0.42rem 0.75rem;
+    border: 1px solid rgba(220, 184, 112, 0.3);
+    border-radius: 999px;
+    background: rgba(246, 205, 214, 0.07);
+    color: rgba(251, 243, 226, 0.83);
+    font-size: 0.7rem;
+    letter-spacing: 0.025em;
+    transition: 0.35s ease;
+}
+
+.project-tags span:hover {
+    border-color: var(--pink-pale);
+    color: var(--pink-pale);
+    background: rgba(184, 95, 131, 0.2);
+}
+
+
+/* PROJECT LINKS */
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid rgba(220, 184, 112, 0.55);
+    border-radius: 999px;
+    color: var(--cream);
+    background: linear-gradient(120deg, rgba(184, 95, 131, 0.25), rgba(220, 184, 112, 0.1));
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition:
+        transform 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.project-link span {
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    transition: transform 0.35s ease;
+}
+
+.project-link:hover {
+    transform: translateY(-3px);
+    color: var(--pink-pale);
+    border-color: var(--pink-pale);
+    box-shadow: 0 0 20px rgba(246, 205, 214, 0.16);
+}
+
+.project-link:hover span {
+    transform: translate(3px, -3px);
+}
+
+
+/* PROJECT ENDING */
+
+.projects-ending {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 4rem auto 0;
+    text-align: center;
+    color: var(--pink-pale);
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-style: italic;
+}
+
+.projects-ending span {
+    color: var(--gold-light);
+    animation: projectSparkle 3s ease-in-out infinite;
+}
+
+
+/* PROJECT DECORATIONS */
+
+.projects-trees-far,
+.contact-trees-far {
+    position: absolute;
+    bottom: -2%;
+    left: 0;
+    width: 100%;
+    height: 42%;
+    object-fit: cover;
+    object-position: bottom;
+    opacity: 0.22;
+}
+
+.projects-trees-mid,
+.contact-trees-mid {
+    position: absolute;
+    bottom: -3%;
+    left: 0;
+    width: 100%;
+    height: 32%;
+    object-fit: cover;
+    object-position: bottom;
+    opacity: 0.3;
+}
+
+.projects-fairy,
+.contact-fairy {
+    position: absolute;
+    width: clamp(55px, 8vw, 100px);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 15px rgba(246, 205, 214, 0.55));
+}
+
+.projects-fairy-one {
+    top: 15%;
+    left: 3%;
+    animation: forestFairyFloat 8s ease-in-out infinite;
+}
+
+.projects-fairy-two {
+    right: 4%;
+    bottom: 15%;
+    width: 65px;
+    animation: forestFairyFloat 9s ease-in-out infinite reverse;
+}
+
+.projects-butterfly,
+.contact-butterfly {
+    position: absolute;
+    width: 38px;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 10px rgba(246, 205, 214, 0.65));
+}
+
+.projects-butterfly-one {
+    top: 35%;
+    right: 7%;
+    animation: forestButterflyFloat 8s ease-in-out infinite;
+}
+
+.projects-butterfly-two {
+    bottom: 22%;
+    left: 8%;
+    width: 30px;
+    animation: forestButterflyFloat 10s ease-in-out infinite reverse;
+}
+
+.projects-bubble,
+.contact-bubble {
+    position: absolute;
+    width: 45px;
+    opacity: 0.55;
+    filter: drop-shadow(0 0 12px rgba(246, 205, 214, 0.35));
+    animation: forestBubbleFloat 9s ease-in-out infinite;
+}
+
+.projects-bubble-one {
+    left: 17%;
+    top: 30%;
+}
+
+.projects-bubble-two {
+    right: 16%;
+    top: 65%;
+    width: 32px;
+    animation-delay: -3s;
+}
+
+.projects-bubble-three {
+    right: 5%;
+    top: 15%;
+    width: 24px;
+    animation-delay: -5s;
+}
+
+.projects-fern,
+.contact-fern {
+    position: absolute;
+    bottom: -2%;
+    width: clamp(110px, 18vw, 230px);
+    opacity: 0.55;
+}
+
+.projects-fern-left,
+.contact-fern-left {
+    left: -3%;
+    transform-origin: bottom left;
+    animation: forestFernSway 7s ease-in-out infinite alternate;
+}
+
+.projects-fern-right,
+.contact-fern-right {
+    right: -3%;
+    transform: scaleX(-1);
+    transform-origin: bottom right;
+    animation: forestFernSway 8s ease-in-out infinite alternate-reverse;
+}
+
+.projects-mushroom {
+    position: absolute;
+    bottom: 5%;
+    left: 17%;
+    width: 65px;
+    opacity: 0.65;
+}
+
+.projects-deer {
+    position: absolute;
+    bottom: 4%;
+    right: 13%;
+    width: 90px;
+    opacity: 0.35;
+}
+
+.projects-leaf {
+    position: absolute;
+    width: 35px;
+    opacity: 0.5;
+}
+
+.projects-leaf-one {
+    top: 45%;
+    left: 4%;
+    animation: forestLeafFall 9s ease-in-out infinite;
+}
+
+.projects-leaf-two {
+    top: 60%;
+    right: 4%;
+    animation: forestLeafFall 11s ease-in-out infinite reverse;
+}
+
+
+/* =========================================================
+   PART 5 — CONTACT
+   ========================================================= */
+
+.contact-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(6rem, 10vw, 9rem) clamp(1.2rem, 5vw, 4.5rem) 4rem;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 20, 14, 0.82),
+            rgba(4, 17, 13, 0.9)
+        ),
+        url("images/forest.svg") center / cover no-repeat,
+        #06150f;
+}
+
+
+/* CONTACT HEADING */
+
+.contact-heading {
+    max-width: 780px;
+    margin: 0 auto 4rem;
+    text-align: center;
+}
+
+
+/* CONTACT LAYOUT */
+
+.contact-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    width: min(1100px, 100%);
+    margin: 0 auto;
+}
+
+
+/* PERSONAL MESSAGE PANEL */
+
+.contact-message {
+    position: relative;
+    padding: clamp(2rem, 4vw, 3rem);
+    border: 1px solid rgba(220, 184, 112, 0.3);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(246, 205, 214, 0.13), transparent 50%),
+        linear-gradient(145deg, rgba(19, 57, 34, 0.88), rgba(5, 21, 15, 0.92));
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.contact-message-flower {
+    display: inline-block;
+    margin-bottom: 1.3rem;
+    color: var(--pink-pale);
+    font-size: 2.6rem;
+    filter: drop-shadow(0 0 12px rgba(246, 205, 214, 0.55));
+    animation: projectSymbolFloat 5s ease-in-out infinite;
+}
+
+.contact-message-small {
+    margin-bottom: 0.9rem;
+    color: var(--gold-light);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+}
+
+.contact-message h3 {
+    margin-bottom: 1.1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--pink-pale);
+}
+
+.contact-message > p:not(.contact-message-small) {
+    font-size: 0.94rem;
+    line-height: 1.9;
+    color: rgba(251, 243, 226, 0.77);
+}
+
+.contact-signature {
+    margin-top: 2rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(220, 184, 112, 0.3);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(251, 243, 226, 0.7);
+}
+
+.contact-signature strong {
+    display: block;
+    color: var(--gold-light);
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+
+
+/* CONTACT CARDS */
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    min-width: 0;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid rgba(220, 184, 112, 0.28);
+    border-radius: 16px;
+    background:
+        linear-gradient(115deg, rgba(246, 205, 214, 0.08), transparent 65%),
+        rgba(6, 24, 17, 0.82);
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    text-decoration: none;
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.contact-card:hover {
+    transform: translateX(8px);
+    border-color: rgba(246, 205, 214, 0.72);
+    background:
+        linear-gradient(115deg, rgba(184, 95, 131, 0.2), transparent 75%),
+        rgba(9, 34, 23, 0.95);
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.3),
+        0 0 22px rgba(246, 205, 214, 0.1);
+}
+
+
+/* CONTACT ICONS */
+
+.contact-icon {
+    flex: 0 0 3.4rem;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border: 1px solid rgba(220, 184, 112, 0.45);
+    border-radius: 50%;
+    background: rgba(246, 205, 214, 0.09);
+    color: var(--pink-pale);
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    box-shadow:
+        0 0 18px rgba(246, 205, 214, 0.1),
+        inset 0 0 12px rgba(246, 205, 214, 0.08);
+    transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.contact-card:hover .contact-icon {
+    transform: rotate(-8deg) scale(1.08);
+    background: rgba(184, 95, 131, 0.25);
+}
+
+.contact-card-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.22rem;
+}
+
+.contact-card-text small {
+    color: var(--gold-light);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+}
+
+.contact-card-text strong {
+    color: var(--pink-pale);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.contact-card-text > span {
+    overflow-wrap: anywhere;
+    color: rgba(251, 243, 226, 0.68);
+    font-size: 0.78rem;
+}
+
+.contact-arrow {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    transition: transform 0.35s ease;
+}
+
+.contact-card:hover .contact-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+/* CONTACT DECORATIONS */
+
+.contact-fairy-one {
+    top: 18%;
+    right: 5%;
+    animation: forestFairyFloat 8s ease-in-out infinite;
+}
+
+.contact-butterfly-one {
+    top: 30%;
+    left: 5%;
+    animation: forestButterflyFloat 9s ease-in-out infinite;
+}
+
+.contact-butterfly-two {
+    bottom: 25%;
+    right: 8%;
+    width: 30px;
+    animation: forestButterflyFloat 8s ease-in-out infinite reverse;
+}
+
+.contact-bubble-one {
+    top: 20%;
+    left: 20%;
+}
+
+.contact-bubble-two {
+    top: 60%;
+    right: 17%;
+    width: 30px;
+    animation-delay: -3s;
+}
+
+.contact-bubble-three {
+    bottom: 18%;
+    left: 12%;
+    width: 25px;
+    animation-delay: -5s;
+}
+
+.contact-lily {
+    position: absolute;
+    bottom: 7%;
+    left: 25%;
+    width: 75px;
+    opacity: 0.45;
+    animation: forestLilyFloat 7s ease-in-out infinite;
+}
+
+.contact-lilypad {
+    position: absolute;
+    bottom: 4%;
+    right: 23%;
+    width: 90px;
+    opacity: 0.4;
+    animation: forestLilyFloat 9s ease-in-out infinite reverse;
+}
+
+.contact-leaf {
+    position: absolute;
+    top: 45%;
+    right: 3%;
+    width: 38px;
+    opacity: 0.55;
+    animation: forestLeafFall 10s ease-in-out infinite;
+}
+
+.contact-mushroom {
+    position: absolute;
+    bottom: 4%;
+    left: 5%;
+    width: 65px;
+    opacity: 0.55;
+}
+
+
+/* CONTACT FOOTER */
+
+.contact-footer-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 4rem auto 0;
+    text-align: center;
+    color: var(--pink-pale);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-style: italic;
+}
+
+.contact-footer-message span {
+    color: var(--gold-light);
+    animation: projectSparkle 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   SHARED ENCHANTED ANIMATIONS
+   ========================================================= */
+
+@keyframes projectSymbolFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes projectSparkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.8) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(25deg);
+    }
+}
+
+@keyframes forestFairyFloat {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-5deg);
+    }
+    35% {
+        transform: translate(12px, -18px) rotate(5deg);
+    }
+    70% {
+        transform: translate(-8px, -28px) rotate(-3deg);
+    }
+}
+
+@keyframes forestButterflyFloat {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-8deg);
+    }
+    35% {
+        transform: translate(18px, -15px) rotate(8deg);
+    }
+    70% {
+        transform: translate(-10px, -28px) rotate(-5deg);
+    }
+}
+
+@keyframes forestBubbleFloat {
+    0%, 100% {
+        transform: translateY(0) scale(0.9);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-35px) scale(1.1);
+        opacity: 0.75;
+    }
+}
+
+@keyframes forestFernSway {
+    from {
+        rotate: -3deg;
+    }
+    to {
+        rotate: 3deg;
+    }
+}
+
+@keyframes forestLeafFall {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(18px, 25px) rotate(35deg);
+    }
+}
+
+@keyframes forestLilyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+    }
+
+    .projects-grid {
+        gap: 1.5rem;
+    }
+
+    .project-card-content p {
+        min-height: 145px;
+    }
+}
+
+@media (max-width: 650px) {
+    .projects-section,
+    .contact-section {
+        padding: 5rem 1.1rem 4rem;
+    }
+
+    .projects-heading,
+    .contact-heading {
+        margin-bottom: 3rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        max-width: 470px;
+    }
+
+    .project-art {
+        min-height: 200px;
+    }
+
+    .project-card-content p {
+        min-height: auto;
+    }
+
+    .projects-ending,
+    .contact-footer-message {
+        gap: 0.55rem;
+        font-size: 1rem;
+    }
+
+    .contact-card {
+        gap: 0.9rem;
+        padding: 1.05rem;
+    }
+
+    .contact-icon {
+        flex-basis: 3rem;
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.5rem;
+    }
+
+    .contact-card-text strong {
+        font-size: 1.3rem;
+    }
+
+    .contact-card-text > span {
+        font-size: 0.72rem;
+    }
+
+    .projects-fairy-two,
+    .projects-deer,
+    .contact-lily,
+    .contact-lilypad {
+        opacity: 0.25;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-section *,
+    .projects-section *::before,
+    .projects-section *::after,
+    .contact-section *,
+    .contact-section *::before,
+    .contact-section *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
+/* =========================================================
+   IMAGE UPDATES — PART 4 AND PART 5
+   Keeping the original enchanted design
+   ========================================================= */
+
+
+/* SAME FOREST BACKGROUND FOR PROJECTS AND CONTACT */
+
+.projects-section {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 20, 14, 0.65),
+            rgba(5, 20, 14, 0.82)
+        ),
+        url("hehe.jpg") center center / cover no-repeat,
+        #071810;
+
+    background-attachment: scroll;
+}
+
+.contact-section {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 20, 14, 0.68),
+            rgba(4, 17, 13, 0.84)
+        ),
+        url("baba.jpg") center center / cover no-repeat,
+        #06150f;
+
+    background-attachment: scroll;
+}
+
+
+/* =========================================================
+   ANGEL'S PHOTO — CONTACT SECTION
+   ========================================================= */
+
+.contact-photo-frame {
+    position: relative;
+    width: min(100%, 230px);
+    margin: 0 auto 2rem;
+    padding: 7px;
+    border-radius: 120px 120px 18px 18px;
+
+    background: linear-gradient(
+        145deg,
+        var(--gold-light),
+        var(--pink-pale),
+        var(--gold),
+        var(--dusty),
+        var(--gold-light)
+    );
+
+    box-shadow:
+        0 0 22px rgba(246, 205, 214, 0.35),
+        0 0 45px rgba(220, 184, 112, 0.2),
+        0 18px 35px rgba(0, 0, 0, 0.4);
+
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
+
+    animation: haloBreathe 7s ease-in-out infinite alternate;
+}
+
+.contact-photo-frame::before {
+    content: "✧";
+    position: absolute;
+    top: 8%;
+    right: -12px;
+    z-index: 3;
+    color: var(--gold-light);
+    font-size: 2rem;
+    text-shadow: 0 0 15px rgba(242, 221, 166, 0.8);
+    animation: projectSparkle 3s ease-in-out infinite;
+}
+
+.contact-photo-frame::after {
+    content: "❀";
+    position: absolute;
+    bottom: 8%;
+    left: -16px;
+    z-index: 3;
+    color: var(--pink-pale);
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px rgba(246, 205, 214, 0.7));
+    animation: projectSymbolFloat 5s ease-in-out infinite;
+}
+
+.contact-photo-frame:hover {
+    transform: translateY(-7px);
+    box-shadow:
+        0 0 35px rgba(246, 205, 214, 0.5),
+        0 0 65px rgba(220, 184, 112, 0.3),
+        0 25px 45px rgba(0, 0, 0, 0.45);
+}
+
+.contact-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid rgba(251, 243, 226, 0.85);
+    border-radius: inherit;
+    transition:
+        transform 0.8s ease,
+        filter 0.6s ease;
+}
+
+.contact-photo-frame:hover .contact-photo {
+    transform: scale(1.035);
+    filter: brightness(1.08) saturate(1.08);
+}
+
+
+/* SMALL SCREEN PHOTO */
+
+@media (max-width: 650px) {
+    .contact-photo-frame {
+        width: min(65%, 210px);
+    }
+}
+
+
+/* =====================================================
+   PART 6 — ENCHANTED CONTACT FORM & FINAL ENDING
+   ===================================================== */
+
+.final-contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 7% 0;
+  background-image:
+    linear-gradient(
+      rgba(4, 22, 14, 0.65),
+      rgba(4, 18, 13, 0.88)
+    ),
+    url("meme.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--cream);
+}
+
+/* Soft magical lighting */
+
+.final-contact-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(213, 143, 162, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 65%,
+      rgba(157, 178, 138, 0.15),
+      transparent 32%
+    );
+}
+
+.final-contact-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* CONTACT HEADING */
+
+.final-contact-heading {
+  max-width: 680px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.final-contact-eyebrow {
+  margin-bottom: 15px;
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  font-weight: 500;
+}
+
+.final-contact-heading h2 {
+  margin-bottom: 18px;
+  color: var(--pink-pale);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+  text-shadow: 0 0 25px rgba(246, 205, 214, 0.25);
+}
+
+.final-contact-heading > p:not(.final-contact-eyebrow) {
+  max-width: 570px;
+  margin: 0 auto;
+  color: rgba(251, 243, 226, 0.85);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.final-contact-flower {
+  display: block;
+  margin-top: 22px;
+  color: var(--dusty);
+  font-size: 1.7rem;
+  animation: finalFlowerFloat 4s ease-in-out infinite;
+}
+
+@keyframes finalFlowerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(8deg);
+  }
+}
+
+/* CONTACT FORM GLASS PANEL */
+
+.enchanted-contact-form {
+  position: relative;
+  padding: clamp(25px, 5vw, 48px);
+  border: 1px solid rgba(246, 205, 214, 0.35);
+  border-radius: 24px;
+  background: rgba(8, 30, 19, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(213, 143, 162, 0.10),
+    inset 0 0 25px rgba(246, 205, 214, 0.035);
+}
+
+.final-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.final-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.final-form-group label {
+  color: var(--pink-pale);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
+.final-form-group input,
+.final-form-group textarea {
+  width: 100%;
+  padding: 15px 17px;
+  border: 1px solid rgba(246, 205, 214, 0.25);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  transition: border-color 0.3s ease,
+              background 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.final-form-group input::placeholder,
+.final-form-group textarea::placeholder {
+  color: rgba(251, 243, 226, 0.48);
+}
+
+.final-form-group input:focus,
+.final-form-group textarea:focus {
+  border-color: var(--dusty);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 16px rgba(213, 143, 162, 0.18);
+}
+
+.final-form-group textarea {
+  min-height: 155px;
+  resize: vertical;
+}
+
+/* SEND BUTTON */
+
+.enchanted-send-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid rgba(251, 243, 226, 0.35);
+  border-radius: 50px;
+  background: linear-gradient(
+    120deg,
+    var(--rose),
+    #87516d,
+    var(--moss)
+  );
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 5px 25px rgba(184, 95, 131, 0.23);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.enchanted-send-button span {
+  color: var(--gold-light);
+  font-size: 1.2rem;
+}
+
+.enchanted-send-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(213, 143, 162, 0.35);
+}
+
+.final-form-note {
+  margin-top: 18px;
+  color: rgba(251, 243, 226, 0.65);
+  font-size: 0.78rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* =====================================================
+   THE FINAL ENCHANTED ENDING
+   ===================================================== */
+
+.enchanted-ending {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 110px auto 0;
+  padding: 65px 20px 30px;
+  text-align: center;
+  border-top: 1px solid rgba(246, 205, 214, 0.23);
+}
+
+.ending-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  color: var(--pink-pale);
+  font-size: 1.5rem;
+}
+
+.ending-decoration span:nth-child(2) {
+  color: var(--dusty);
+  font-size: 2rem;
+}
+
+.ending-small-title {
+  margin-bottom: 15px;
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+}
+
+.ending-small-title,
+.ending-quote,
+.ending-signature {
+  font-family: var(--font-display);
+}
+
+.ending-small-title {
+  font-family: var(--font-body);
+}
+
+.ending-quote {
+  max-width: 650px;
+  margin: 22px auto;
+  color: var(--pink-pale);
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-style: italic;
+  line-height: 1.55;
+  text-shadow: 0 0 25px rgba(246, 205, 214, 0.18);
+}
+
+.enchanted-ending h2 {
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 500;
+}
+
+.ending-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  max-width: 220px;
+  margin: 32px auto;
+  color: var(--dusty);
+}
+
+.ending-divider span:not(:nth-child(2)) {
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--dusty)
+  );
+}
+
+.ending-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.ending-divider span:nth-child(2) {
+  font-size: 1.2rem;
+}
+
+.ending-signature {
+  margin-bottom: 10px;
+  color: var(--pink-pale);
+  font-size: 2rem;
+  font-style: italic;
+}
+
+.ending-thank-you {
+  color: rgba(251, 243, 226, 0.76);
+  font-size: 0.9rem;
+}
+
+.ending-stars {
+  margin: 30px 0;
+  color: var(--gold-light);
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  animation: endingGlow 3s ease-in-out infinite;
+}
+
+@keyframes endingGlow {
+  0%, 100% {
+    opacity: 0.65;
+    text-shadow: 0 0 5px rgba(242, 221, 166, 0.2);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(242, 221, 166, 0.7);
+  }
+}
+
+.ending-copyright {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(246, 205, 214, 0.15);
+  color: rgba(251, 243, 226, 0.65);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+
+.ending-copyright span {
+  color: var(--dusty);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+  .final-contact-section {
+    padding: 85px 6% 0;
+    background-attachment: scroll;
+  }
+
+  .final-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .enchanted-contact-form {
+    padding: 25px 19px;
+  }
+
+  .final-contact-heading h2 {
+    font-size: 2.8rem;
+  }
+
+  .enchanted-ending {
+    margin-top: 75px;
+    padding-top: 50px;
+  }
+
+  .ending-quote {
+    font-size: 1.55rem;
+  }
+
+}
