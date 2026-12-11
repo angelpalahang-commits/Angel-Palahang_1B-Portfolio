@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="presentation">
+  <defs>
+    <linearGradient id="drBody" x1="0.1" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#2e5a35"/>
+      <stop offset="0.45" stop-color="#183a22"/>
+      <stop offset="1" stop-color="#081b10"/>
+    </linearGradient>
+    <linearGradient id="drRim" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#f6dd9e" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#f6dd9e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f6dd9e" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="drGlow" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#fff4c4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fff4c4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="90" rx="96" ry="86" fill="url(#drGlow)"/>
+
+  <!-- legs -->
+  <g stroke="url(#drBody)" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M86 128c-3 16-6 30-7 44"/>
+    <path d="M100 132c1 15 1 28 0 42"/>
+    <path d="M140 128c4 15 7 29 8 44"/>
+    <path d="M126 132c0 15-2 28-3 42"/>
+  </g>
+  <g stroke="#0a1f12" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8">
+    <path d="M78 172h6"/><path d="M99 174h6"/><path d="M147 172h6"/><path d="M122 174h6"/>
+  </g>
+
+  <!-- body + neck + head -->
+  <path d="M74 122c-3-12 3-22 16-27 14-6 34-8 50-4 16 4 26 14 25 26-1 12-14 19-35 20-24 1-50-4-56-15Z" fill="url(#drBody)"/>
+  <path d="M62 66c-4 12-2 26 6 40 5 8 12 12 20 13l16-2c-9-8-14-18-15-30-1-9 0-16 2-22Z" fill="url(#drBody)"/>
+  <path d="M60 54c-9 1-16 7-17 15-1 7 3 13 10 15 4 1 9 0 13-2l1 8c0 4 3 6 7 5 4-1 6-4 5-8l-2-10c6-5 8-13 5-19-3-6-12-9-22-4Z" fill="url(#drBody)"/>
+  <path d="M74 50c4-4 6-12 4-20-1-4-3-5-4-2-1 6-3 11-6 15Z" fill="#12301d"/>
+  <path d="M84 52c6-2 11-8 12-16 1-4-1-5-3-3-2 6-6 10-11 13Z" fill="#12301d"/>
+
+  <!-- rim light along the back and head -->
+  <path d="M70 96c8-4 22-7 38-8 12-1 26 0 38 3" stroke="url(#drRim)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M64 60c-5 2-9 7-10 12" stroke="url(#drRim)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- fawn spots -->
+  <g fill="#ffe9c0" opacity="0.28">
+    <circle cx="100" cy="106" r="3"/><circle cx="112" cy="112" r="2.4"/>
+    <circle cx="122" cy="104" r="2.8"/><circle cx="134" cy="112" r="2.2"/>
+    <circle cx="94" cy="116" r="2.2"/>
+  </g>
+
+  <!-- eye + tail -->
+  <circle cx="55" cy="66" r="2.4" fill="#fff3c6" opacity="0.9"/>
+  <path d="M166 108c6 2 9 7 8 12-3-3-7-5-11-4Z" fill="#12301d"/>
+</svg>

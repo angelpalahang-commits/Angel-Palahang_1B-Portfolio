@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="presentation">
+  <defs>
+    <linearGradient id="farSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d7040"/>
+      <stop offset="0.38" stop-color="#2a5734"/>
+      <stop offset="0.72" stop-color="#16391f"/>
+      <stop offset="1" stop-color="#0a1e12"/>
+    </linearGradient>
+    <radialGradient id="farSun" cx="0.5" cy="0.02" r="0.72">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity="0.92"/>
+      <stop offset="0.3" stop-color="#f7e39a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f7e39a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="farCanopy" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#4a8452" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#1d4526" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="farCanopy2" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#356a3e" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#13301c"/>
+    </linearGradient>
+    <filter id="farHaze" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="farHaze2" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#farSky)"/>
+  <ellipse cx="800" cy="40" rx="880" ry="470" fill="url(#farSun)"/>
+
+  <!-- distant canopy wall, heavily hazed -->
+  <g filter="url(#farHaze)" fill="url(#farCanopy)" opacity="0.75">
+    <ellipse cx="150" cy="250" rx="300" ry="215"/>
+    <ellipse cx="520" cy="180" rx="330" ry="230"/>
+    <ellipse cx="900" cy="150" rx="360" ry="245"/>
+    <ellipse cx="1290" cy="205" rx="320" ry="225"/>
+    <ellipse cx="1560" cy="290" rx="290" ry="210"/>
+    <ellipse cx="330" cy="420" rx="230" ry="160"/>
+    <ellipse cx="1180" cy="430" rx="250" ry="170"/>
+  </g>
+
+  <!-- tree trunks receding into mist -->
+  <g filter="url(#farHaze2)" fill="url(#farCanopy2)" opacity="0.62">
+    <path d="M120 900c-8-260-14-430-22-660l40-6c8 232 16 400 26 666Z"/>
+    <path d="M410 900c6-300 10-470 20-690l34 4c-12 226-16 396-20 686Z"/>
+    <path d="M690 900c-10-280-16-450-26-650l38-4c12 204 18 372 26 654Z"/>
+    <path d="M980 900c8-310 12-480 24-700l36 6c-14 220-18 390-24 694Z"/>
+    <path d="M1290 900c-10-290-16-460-28-680l36-6c14 216 20 386 30 686Z"/>
+    <path d="M1530 900c8-270 14-440 26-670l34 6c-14 230-18 400-24 664Z"/>
+  </g>
+
+  <!-- mist pooling at the forest floor -->
+  <g filter="url(#farHaze)">
+    <ellipse cx="800" cy="760" rx="900" ry="230" fill="#9dc07a" opacity="0.16"/>
+    <ellipse cx="440" cy="700" rx="420" ry="150" fill="#d9e9a8" opacity="0.1"/>
+    <ellipse cx="1180" cy="720" rx="380" ry="140" fill="#d9e9a8" opacity="0.08"/>
+  </g>
+
+  <!-- light pooling behind where the portrait stands -->
+  <ellipse cx="800" cy="470" rx="330" ry="360" fill="#fff2bd" opacity="0.1"/>
+</svg>

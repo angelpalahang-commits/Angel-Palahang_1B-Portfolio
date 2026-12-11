@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" role="presentation">
+  <defs>
+    <linearGradient id="fhWall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6ecd6"/>
+      <stop offset="0.55" stop-color="#e0cba6"/>
+      <stop offset="1" stop-color="#9c8460"/>
+    </linearGradient>
+    <linearGradient id="fhRoof" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#5d9557"/>
+      <stop offset="0.5" stop-color="#2f6338"/>
+      <stop offset="1" stop-color="#12331d"/>
+    </linearGradient>
+    <radialGradient id="fhLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffdf92" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffdf92" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fhDoor" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#7a5232"/>
+      <stop offset="1" stop-color="#3a2413"/>
+    </linearGradient>
+    <linearGradient id="fhWin" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#fff8d4"/>
+      <stop offset="1" stop-color="#ffcf7a"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="100" cy="196" rx="96" ry="82" fill="url(#fhLight)" opacity="0.25"/>
+
+  <!-- mound -->
+  <path d="M32 244c-4-14 10-24 30-24h76c20 0 34 10 30 24Z" fill="#173a22"/>
+  <path d="M40 240c8-8 24-12 44-12h32c20 0 34 4 42 12Z" fill="#245230" opacity="0.7"/>
+
+  <!-- wall -->
+  <path d="M60 178c0-6 4-10 10-10h60c6 0 10 4 10 10v56H60Z" fill="url(#fhWall)"/>
+  <path d="M60 200h80M60 218h80" stroke="#b39a72" stroke-opacity="0.5" stroke-width="1.4"/>
+
+  <!-- glowing windows -->
+  <g>
+    <path d="M68 196c0-8 6-14 13-14s13 6 13 14v18H68Z" fill="url(#fhWin)"/>
+    <path d="M106 196c0-8 6-14 13-14s13 6 13 14v18h-26Z" fill="url(#fhWin)"/>
+    <g stroke="#8a6a3c" stroke-width="2" fill="none">
+      <path d="M81 183v31M68 206h26M119 183v31M106 206h26"/>
+    </g>
+  </g>
+
+  <!-- door -->
+  <path d="M86 234v-18c0-8 6-14 14-14s14 6 14 14v18Z" fill="url(#fhDoor)"/>
+  <circle cx="108" cy="222" r="2.2" fill="#f2dda6"/>
+
+  <!-- roof -->
+  <path d="M40 180c14-34 30-58 58-88 4-4 8-4 12 0 28 30 44 54 58 88 2 6-3 10-9 10H49c-6 0-11-4-9-10Z" fill="url(#fhRoof)"/>
+  <path d="M62 172c14-26 26-44 40-58" stroke="#8fc46f" stroke-opacity="0.3" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g fill="#4f8a56">
+    <ellipse cx="70" cy="182" rx="16" ry="7" opacity="0.85"/>
+    <ellipse cx="128" cy="184" rx="18" ry="7" opacity="0.8"/>
+    <ellipse cx="100" cy="178" rx="14" ry="5" opacity="0.6"/>
+  </g>
+
+  <!-- hanging lantern -->
+  <path d="M100 92v18" stroke="#7a5232" stroke-width="2"/>
+  <circle cx="100" cy="118" r="9" fill="url(#fhWin)"/>
+  <circle cx="100" cy="118" r="16" fill="url(#fhLight)" opacity="0.7"/>
+  <path d="M91 112h18M91 124h18" stroke="#8a6a3c" stroke-width="1.6"/>
+
+  <!-- door light spill + tiny mushrooms -->
+  <ellipse cx="100" cy="238" rx="30" ry="8" fill="#ffdf92" opacity="0.35"/>
+  <g fill="#e8a3ba">
+    <path d="M44 236c0-6 4-10 9-10s9 4 9 10Z"/>
+    <path d="M148 238c0-5 3-8 7-8s7 3 7 8Z"/>
+  </g>
+</svg>

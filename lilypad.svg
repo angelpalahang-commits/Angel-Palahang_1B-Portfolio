@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="presentation">
+  <defs>
+    <radialGradient id="padFill" cx="0.42" cy="0.34" r="0.78">
+      <stop offset="0" stop-color="#7fae5c"/>
+      <stop offset="0.45" stop-color="#4d8a53"/>
+      <stop offset="0.82" stop-color="#255c33"/>
+      <stop offset="1" stop-color="#12381f"/>
+    </radialGradient>
+    <linearGradient id="padSheen" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#e8f6c4" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#e8f6c4" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#0a2114" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="padSoft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#04120a" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#padSoft)">
+    <path d="M150 100 286.9 117.5A140 84 0 1 1 286.9 82.5Z" fill="url(#padFill)"/>
+    <path d="M150 100 286.9 117.5A140 84 0 1 1 286.9 82.5Z" fill="url(#padSheen)"/>
+  </g>
+
+  <g stroke="#a9d47f" stroke-opacity="0.42" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M150 100C120 66 76 50 30 52"/>
+    <path d="M150 100C118 76 78 66 34 72"/>
+    <path d="M150 100C124 84 92 82 48 92"/>
+    <path d="M150 100C126 96 100 104 62 118"/>
+    <path d="M150 100C124 108 96 124 64 142"/>
+    <path d="M150 100C132 118 112 138 88 156"/>
+    <path d="M172 104C186 74 214 52 252 44"/>
+    <path d="M174 96C192 70 224 56 262 58"/>
+    <path d="M168 112C186 106 214 110 246 126"/>
+    <path d="M160 122C176 130 196 144 212 164"/>
+  </g>
+
+  <g stroke="#dff3b4" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M44 58c22-14 52-16 78-6"/>
+    <path d="M60 150c26 12 60 14 88 2"/>
+  </g>
+
+  <ellipse cx="96" cy="66" rx="24" ry="7" fill="#f0ffd0" opacity="0.3" transform="rotate(-18 96 66)"/>
+  <ellipse cx="182" cy="130" rx="16" ry="4" fill="#f0ffd0" opacity="0.18" transform="rotate(12 182 130)"/>
+</svg>

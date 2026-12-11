@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="none" role="presentation">
+  <defs>
+    <linearGradient id="trunk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2114" stop-opacity="0.35"/>
+      <stop offset="0.45" stop-color="#0c2114" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#05130b" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="trunkLit" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#12301d" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#071a0f" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="soften" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <radialGradient id="mist" cx="0.62" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#c8d98a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c8d98a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#mist)"/>
+
+  <g filter="url(#soften)" fill="url(#trunk)">
+    <path d="M118 900c-10-150-18-262-34-392l58-6c16 128 26 244 40 398Z"/>
+    <path d="M262 900c6-176 12-292 26-420l44 8c-14 132-18 250-24 412Z"/>
+    <path d="M470 900c-14-166-22-282-40-404l50-8c20 122 28 240 42 412Z"/>
+    <path d="M742 900c8-186 14-300 32-430l46 10c-18 132-22 252-28 420Z"/>
+    <path d="M944 900c-12-158-20-268-36-386l54-8c18 118 28 232 42 394Z"/>
+    <path d="M1090 900c8-172 16-286 34-412l44 10c-18 126-24 248-30 402Z"/>
+    <path d="M40 900c-6-120-10-206-20-300l40-4c12 96 18 190 26 304Z"/>
+  </g>
+
+  <g filter="url(#soften)" stroke="#0a1e12" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M104 470C74 428 44 410 6 404" stroke-width="13"/>
+    <path d="M300 452c26-44 56-64 96-74" stroke-width="11"/>
+    <path d="M478 420C446 380 414 362 372 356" stroke-width="14"/>
+    <path d="M756 430c28-40 58-58 96-64" stroke-width="10"/>
+    <path d="M942 400C972 366 1002 350 1042 346" stroke-width="12"/>
+    <path d="M1108 442c-24-40-52-58-88-66" stroke-width="10"/>
+  </g>
+
+  <g filter="url(#soften)" fill="url(#trunkLit)">
+    <ellipse cx="150" cy="120" rx="230" ry="150"/>
+    <ellipse cx="560" cy="70" rx="280" ry="160"/>
+    <ellipse cx="1010" cy="110" rx="240" ry="150"/>
+    <ellipse cx="380" cy="210" rx="180" ry="110"/>
+    <ellipse cx="860" cy="200" rx="170" ry="100"/>
+  </g>
+</svg>

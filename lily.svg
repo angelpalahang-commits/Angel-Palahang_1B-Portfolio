@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" role="presentation">
+  <defs>
+    <linearGradient id="petalOut" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#b85f83"/>
+      <stop offset="0.45" stop-color="#e69ab5"/>
+      <stop offset="0.85" stop-color="#fbd4de"/>
+      <stop offset="1" stop-color="#fff1f4"/>
+    </linearGradient>
+    <linearGradient id="petalIn" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#c96c90"/>
+      <stop offset="0.6" stop-color="#f0a8c1"/>
+      <stop offset="1" stop-color="#ffe6ec"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset="0.6" stop-color="#eccf7d"/>
+      <stop offset="1" stop-color="#c9a24a"/>
+    </radialGradient>
+    <path id="pOut" d="M110 116C90 98 78 66 86 34c8-20 26-30 34-26 12 14 12 62-10 108Z"/>
+    <path id="pIn" d="M110 116c-12-14-18-40-12-62 4-14 14-20 18-16 8 12 8 44-6 78Z"/>
+  </defs>
+
+  <g opacity="0.55" transform="translate(110 122) scale(1 0.96) translate(-110 -122)">
+    <use href="#pOut" transform="rotate(-150 110 116)" fill="url(#petalOut)"/>
+    <use href="#pOut" transform="rotate(-30 110 116)" fill="url(#petalOut)"/>
+  </g>
+
+  <use href="#pOut" fill="url(#petalOut)"/>
+  <use href="#pOut" transform="rotate(-52 110 116)" fill="url(#petalOut)"/>
+  <use href="#pOut" transform="rotate(52 110 116)" fill="url(#petalOut)"/>
+  <use href="#pOut" transform="rotate(-104 110 116)" fill="url(#petalOut)" opacity="0.95"/>
+  <use href="#pOut" transform="rotate(104 110 116)" fill="url(#petalOut)" opacity="0.95"/>
+  <use href="#pOut" transform="rotate(180 110 116)" fill="url(#petalOut)" opacity="0.9"/>
+
+  <use href="#pIn" transform="rotate(-26 110 116)" fill="url(#petalIn)"/>
+  <use href="#pIn" transform="rotate(26 110 116)" fill="url(#petalIn)"/>
+  <use href="#pIn" transform="rotate(-78 110 116)" fill="url(#petalIn)"/>
+  <use href="#pIn" transform="rotate(78 110 116)" fill="url(#petalIn)"/>
+  <use href="#pIn" transform="rotate(0 110 116)" fill="url(#petalIn)" opacity="0.95"/>
+
+  <ellipse cx="110" cy="116" rx="20" ry="12" fill="url(#core)"/>
+  <g fill="#f7e3a4">
+    <circle cx="100" cy="112" r="2.6"/>
+    <circle cx="110" cy="108" r="2.8"/>
+    <circle cx="120" cy="112" r="2.6"/>
+    <circle cx="104" cy="120" r="2.2"/>
+    <circle cx="116" cy="120" r="2.4"/>
+    <circle cx="110" cy="124" r="2.2"/>
+  </g>
+  <g fill="#b5813a" opacity="0.5">
+    <circle cx="94" cy="118" r="1.6"/>
+    <circle cx="126" cy="118" r="1.6"/>
+  </g>
+</svg>
